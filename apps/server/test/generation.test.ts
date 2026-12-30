@@ -55,7 +55,7 @@ function startApp() {
 
 function startQueue(options: QueueOptions = {}, images = noImages) {
   const held = heldGenerator();
-  const log = { warn: vi.fn(), error: vi.fn() };
+  const log = { info: vi.fn(), warn: vi.fn(), error: vi.fn() };
   const bus = new EventBus(log);
   const events: ServerEvent[] = [];
   bus.subscribe((event) => events.push(event));
@@ -198,6 +198,48 @@ describe("a failed generation", () => {
 
     expect(takeOf(shot!)).toMatchObject({ status: "error", errorCode: "internal", imageUrl: null });
     expect(takeOf(shot!).error).toContain("Помилка сервера");
+  });
+});
+
+describe("logging", () => {
+  it("records the start and the end of a generation without the prompt", async () => {
+    const { queue, held, log } = startQueue();
+    const shots = addScene(db, "s", 2);
+    queueScene(db, "s");
+    queue.takesAdded();
+    const { prompt } = takeOf(shots[0]!);
+
+    held.started[0]!.succeed();
+    held.started[1]!.fail(new GenerationError("Причина"));
+    await settle();
+
+    const ids = shots.map((shotId) => ({ takeId: takeOf(shotId).id, shotId, sceneId: "s" }));
+    const durationMs = expect.any(Number);
+    expect(log.info.mock.calls).toEqual([
+      [ids[0], "Generation started"],
+      [ids[1], "Generation started"],
+      [{ ...ids[0], durationMs }, "Generation finished"],
+    ]);
+    expect(log.warn.mock.calls).toEqual([
+      [{ ...ids[1], durationMs, err: expect.any(GenerationError) }, "Generation failed"],
+    ]);
+    expect(JSON.stringify([log.info.mock.calls, log.warn.mock.calls])).not.toContain(
+      JSON.stringify(prompt).slice(1, -1),
+    );
+  });
+
+  it("does not call a cancelled generation finished", async () => {
+    const { queue, held, log } = startQueue();
+    addScene(db, "s", 1);
+    queueScene(db, "s");
+    queue.takesAdded();
+
+    db.prepare("DELETE FROM scenes WHERE id = 's'").run();
+    queue.sceneDeleted("s");
+    held.started[0]!.succeed();
+    await settle();
+
+    expect(log.info.mock.calls.map(([, message]) => message)).toEqual(["Generation started"]);
   });
 });
 

@@ -85,9 +85,17 @@ export class BreakdownService {
         model: main.name,
         reserveModel: reserve?.name ?? null,
       };
-      const result = await runBreakdown(this.llm, context, signal, (report) => {
-        if (!signal.aborted) this.log.info({ sceneId, ...report }, "LLM request");
-      });
+      const result = await runBreakdown(
+        this.llm,
+        context,
+        signal,
+        (report) => {
+          if (!signal.aborted) this.log.info({ sceneId, ...report }, "LLM request");
+        },
+        (change) => {
+          if (!signal.aborted) this.log.warn({ sceneId, ...change }, "Reserve model takes over");
+        },
+      );
 
       const isReserve = reserve !== null && result.model === reserve.name;
       const { name } = isReserve ? reserve : main;

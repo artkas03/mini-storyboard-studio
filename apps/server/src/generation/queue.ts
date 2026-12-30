@@ -55,7 +55,7 @@ export class GenerationQueue {
     private readonly generator: ImageGenerator,
     private readonly images: ImageStore,
     private readonly changes: Changes,
-    private readonly log: Pick<FastifyBaseLogger, "warn" | "error">,
+    private readonly log: Pick<FastifyBaseLogger, "info" | "warn" | "error">,
     options: QueueOptions = {},
   ) {
     this.retryDelayMs = options.retryDelayMs ?? RETRY_DELAY_MS;
@@ -157,6 +157,11 @@ export class GenerationQueue {
     cancelled: AbortSignal,
     abandoned: AbortSignal,
   ): Promise<Outcome> {
+    const ids = { takeId: take.id, shotId: take.shotId, sceneId: take.sceneId };
+    const startedAt = performance.now();
+    const elapsed = () => Math.round(performance.now() - startedAt);
+    this.log.info(ids, "Generation started");
+
     try {
       const imageUrl = await runInTime((signal) => this.makeImage(take, signal), {
         timeoutMs: this.timeoutMs,
@@ -164,13 +169,16 @@ export class GenerationQueue {
         abandoned,
       });
 
+      if (!cancelled.aborted) {
+        this.log.info({ ...ids, durationMs: elapsed() }, "Generation finished");
+      }
       return { imageUrl };
     } catch (error) {
       const outcome = failureOf(error);
 
       if (!cancelled.aborted) {
         const level = outcome === internalError ? "error" : "warn";
-        this.log[level]({ takeId: take.id, err: error }, "Generation failed");
+        this.log[level]({ ...ids, durationMs: elapsed(), err: error }, "Generation failed");
       }
       return outcome;
     }

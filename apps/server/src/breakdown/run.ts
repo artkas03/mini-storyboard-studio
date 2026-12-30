@@ -1,4 +1,4 @@
-import type { BreakdownErrorCode } from "@storyboard/shared";
+import type { BreakdownErrorCode, ValidationIssue } from "@storyboard/shared";
 import { answerJsonSchema, type CheckContext, type CheckedAnswer, checkAnswer } from "./answer.ts";
 import { withDeadline } from "./deadline.ts";
 import { type LlmAnswerDetails, type LlmClient, LlmError, type LlmMessage } from "./llm.ts";
@@ -27,7 +27,16 @@ export interface RequestReport extends LlmAnswerDetails {
   durationMs: number;
   outcome: "answered" | "unusable" | BreakdownErrorCode;
   problems?: number;
+  issues?: IssueCounts;
   reason?: string;
+}
+
+type IssueCounts = Partial<Record<ValidationIssue["code"], number>>;
+
+export interface ModelSwitch {
+  fromModel: string;
+  toModel: string;
+  reason: BreakdownErrorCode;
 }
 
 export function runBreakdown(
@@ -35,9 +44,10 @@ export function runBreakdown(
   context: BreakdownContext,
   signal: AbortSignal,
   onRequest: (report: RequestReport) => void,
+  onSwitch: (change: ModelSwitch) => void = () => {},
 ): Promise<BreakdownResult> {
   return withDeadline(signal, BREAKDOWN_TIMEOUT_MS, (deadline) =>
-    requestAnswers(llm, context, deadline, onRequest),
+    requestAnswers(llm, context, deadline, onRequest, onSwitch),
   );
 }
 
@@ -46,8 +56,9 @@ async function requestAnswers(
   context: BreakdownContext,
   signal: AbortSignal,
   onRequest: (report: RequestReport) => void,
+  onSwitch: (change: ModelSwitch) => void,
 ): Promise<BreakdownResult> {
-  const send = createSender(llm, context, signal, onRequest);
+  const send = createSender(llm, context, signal, onRequest, onSwitch);
   const scene: LlmMessage = { role: "user", text: buildScenePrompt(context) };
 
   let messages = [scene];
@@ -69,7 +80,7 @@ async function requestAnswers(
     const { raw, model, report } = reply;
     const answer = checkAnswer(raw, context);
     if (answer.usable) {
-      report({ outcome: "answered", problems: answer.problems });
+      report({ outcome: "answered", problems: answer.problems, issues: countIssues(answer) });
       if (!best || !isWorse(answer, best)) {
         best = answer;
         bestModel = model;
@@ -91,7 +102,15 @@ async function requestAnswers(
   return { answer: best, model: bestModel, interruption: null, rejection };
 }
 
-type Outcome = Pick<RequestReport, "outcome" | "problems" | "reason">;
+function countIssues({ shots, sceneIssues }: UsableAnswer): IssueCounts {
+  const shotIssues = shots.flatMap((shot) => [...shot.limitIssues, ...shot.textIssues]);
+
+  const counts: IssueCounts = {};
+  for (const { code } of [...sceneIssues, ...shotIssues]) counts[code] = (counts[code] ?? 0) + 1;
+  return counts;
+}
+
+type Outcome = Pick<RequestReport, "outcome" | "problems" | "issues" | "reason">;
 
 interface Reply {
   raw: string;
@@ -104,6 +123,7 @@ function createSender(
   context: BreakdownContext,
   signal: AbortSignal,
   onRequest: (report: RequestReport) => void,
+  onSwitch: (change: ModelSwitch) => void,
 ): (messages: LlmMessage[]) => Promise<Reply> {
   const system = buildSystemPrompt(context);
   let { model, reserveModel } = context;
@@ -149,6 +169,7 @@ function createSender(
       // An aborted signal means that the time for the whole breakdown is over.
       if (!reserveModel || !isUnavailable(error) || signal.aborted) throw error;
 
+      onSwitch({ fromModel: model, toModel: reserveModel, reason: error.code });
       model = reserveModel;
       reserveModel = null;
       return request(messages);
@@ -174,7 +195,7 @@ function bothFailed(error: unknown): unknown {
 /** Google counts rate limits for each model, so another one may still have room. */
 const UNAVAILABLE: readonly BreakdownErrorCode[] = ["overloaded", "timeout", "rate_limited"];
 
-function isUnavailable(error: unknown): boolean {
+function isUnavailable(error: unknown): error is LlmError {
   return error instanceof LlmError && UNAVAILABLE.includes(error.code);
 }
 

@@ -316,6 +316,16 @@ The provider is hidden behind `LlmClient`, one method that returns text.
 - On server start `generating` returns to `queued` with the same seed and runs before the takes that were waiting. If the version of the shot has grown meanwhile, the take gets the new prompt and version. Stopping the server does not mark running takes as failed.
 - A generation may take 2 minutes, which cover the generation and the download of its image together. Then its `signal` is aborted, the slot is freed even if the generator ignores the signal, a late answer is dropped, and the take ends with `generation_failed`. A cancelled generation of a deleted scene holds its slot until it ends or reaches this limit. Stopping the server does not wait for the generator.
 
+## Logging
+
+The server logs JSON to the console with the logger built into Fastify (Pino). Besides HTTP requests and unexpected errors:
+
+- `LLM request`, one for each request: scene, model, attempt, duration, tokens and outcome. For a usable answer also `problems` and `issues`, the broken rules by code with their counts.
+- `Reserve model takes over`: scene, both models and the error code of the main one.
+- `Generation started`, then `Generation finished` or `Generation failed`: take, shot, scene and duration, which includes saving the image. A generation cancelled because its scene was deleted or the server stopped has only the first.
+
+These records hold no scene text, prompts, model answers or key.
+
 ## One server process
 
 The app is deliberately built for one server process on one machine. A second process on the same database would break it: on start it takes over running generations and marks running breakdowns as failed, and the limit of 3 applies to each process separately.
@@ -399,4 +409,4 @@ The interface is in Ukrainian; the answers do not cover its language. The texts 
 
 ## Versions
 
-Node 20.19+ or 22.12+. To support Node 20 the project uses `better-sqlite3` 12, `vitest` 4, `concurrently` 9, `@google/genai` 2 and `jsdom` 29: their newer major versions require Node 22. `jsdom` is used only by the interface tests and asks for 22.13+ on the Node 22 line, so on 22.12 npm prints a warning for it.
+Node 20.19+ or 22.12+. To support Node 20 the project uses `better-sqlite3` 12, `vitest` 4, `concurrently` 9, `@google/genai` 2 and `jsdom` 29: their newer major versions require Node 22. `jsdom` is used only by the interface tests and asks for 22.13+ on the Node 22 line, so on 22.12 npm prints a warning for it. On Node 20 the only warning about the Node version is for `cookie`, which comes with Fastify and asks for Node 22: the app was installed and started on 20.20.2 with this warning.

@@ -21,6 +21,7 @@ import { type Db, openDb } from "../src/db/open.ts";
 import { SEED_CHARACTERS } from "../src/db/seed.ts";
 import { insertModel } from "../src/repositories/models.ts";
 import { createScene } from "../src/repositories/scenes.ts";
+import { saveSettings } from "../src/repositories/settings.ts";
 import {
   DAILY_REQUESTS,
   MINUTE_REQUESTS,
@@ -754,12 +755,40 @@ describe("scene lifecycle", () => {
       const answered = { finishReason: "STOP", inputTokens: 900, outputTokens: 700 };
       const common = { model: "gemini-3.8-flash", durationMs: expect.any(Number), ...answered };
       const sceneId = expect.any(String);
+      const issues = { duration_out_of_range: 1, unknown_character: 1 };
       expect(log.info.mock.calls).toEqual([
-        [{ sceneId, ...common, attempt: 1, outcome: "answered", problems: 2 }, "LLM request"],
+        [
+          { sceneId, ...common, attempt: 1, outcome: "answered", problems: 2, issues },
+          "LLM request",
+        ],
         [{ sceneId, ...common, attempt: 2, outcome: "unusable" }, "LLM request"],
         [{ sceneId, ...common, attempt: 3, outcome: "overloaded" }, "LLM request"],
       ]);
       expect(JSON.stringify(log.info.mock.calls)).not.toContain("supposed");
+    });
+
+    it("records the switch to the reserve model", async () => {
+      insertModel(db, {
+        id: "reserve",
+        title: "Reserve",
+        name: "gemini-reserve",
+        createdAt: "2026-01-01T00:00:00.000Z",
+      });
+      saveSettings(db, { ...DEFAULT_SETTINGS, reserveLlmModelId: "reserve" });
+
+      const log = await run(fakeLlm(new LlmError("timeout", "x"), toAnswer(validShots())).client);
+
+      expect(log.warn.mock.calls).toEqual([
+        [
+          {
+            sceneId: expect.any(String),
+            fromModel: "gemini-3.8-flash",
+            toModel: "gemini-reserve",
+            reason: "timeout",
+          },
+          "Reserve model takes over",
+        ],
+      ]);
     });
 
     it("records a failed request with its cause", async () => {

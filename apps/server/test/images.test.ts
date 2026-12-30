@@ -149,7 +149,7 @@ describe("the time limit", () => {
 
 function startQueue(fetchImage: typeof fetch, timeoutMs?: number) {
   const held = heldGenerator();
-  const log = { warn: vi.fn(), error: vi.fn() };
+  const log = { info: vi.fn(), warn: vi.fn(), error: vi.fn() };
   const bus = new EventBus(log);
   const queue = new GenerationQueue(
     db,
@@ -180,7 +180,7 @@ describe("the image of a generation", () => {
   it("is on disk before the take is done; until then the take holds its slot", async () => {
     let answer: (response: Response) => void = () => {};
     const fetchImage = () => new Promise<Response>((resolve) => (answer = resolve));
-    const { held, bus, start } = startQueue(fetchImage);
+    const { held, log, bus, start } = startQueue(fetchImage);
     start(4);
     const filesWhenDone: string[][] = [];
     bus.subscribe((event) => {
@@ -194,8 +194,11 @@ describe("the image of a generation", () => {
     expect(takeOf().status).toBe("generating");
     expect(held.started).toHaveLength(3);
 
+    expect(log.info).not.toHaveBeenCalledWith(expect.anything(), "Generation finished");
+
     answer(picture("bytes"));
     await vi.waitFor(() => expect(takeOf().status).toBe("done"));
+    expect(log.info).toHaveBeenCalledWith(expect.anything(), "Generation finished");
     expect(filesWhenDone).toEqual([[`${takeOf().id}.jpg`]]);
     expect(takeOf().imageUrl).toBe(IMAGE_URL);
     expect(held.started).toHaveLength(4);
