@@ -43,7 +43,6 @@ type Body = ConstructorParameters<typeof Response>[0];
 const picture = (body: Body = "picture", type = "image/jpeg", status = 200) =>
   new Response(body, { status, headers: { "content-type": type } });
 
-/** Like a real fetch without an answer: ends only when it is aborted. */
 const hangingFetch = () =>
   vi.fn<typeof fetch>(
     (_url, init) =>
@@ -254,7 +253,6 @@ describe("the image of a generation", () => {
       await vi.waitFor(() => expect(takeOf().status).toBe("error"), 2_000);
       expect(takeOf().error).toContain("надто довго");
       expect(files()).toEqual([]);
-      // The request itself is cancelled too, not only forgotten.
       await vi.waitFor(() => expect(closed).toHaveBeenCalledTimes(1));
     } finally {
       clearInterval(collecting);
@@ -299,7 +297,6 @@ describe("GET /api/takes/:id/image", () => {
     return { held, app, image: (id: string) => app.inject(takeImagePath(id)) };
   }
 
-  /** Done, but without a file, like the takes made before images were stored. */
   function addFinishedTake(): void {
     const [shot] = addScene(db, "s", 1);
     db.prepare(

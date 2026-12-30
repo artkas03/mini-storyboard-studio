@@ -78,7 +78,6 @@ export function startBreakdown(db: Db, id: string): boolean {
   return changes === 1;
 }
 
-/** Does nothing if the scene was deleted while the LLM was answering. */
 export function completeBreakdown(
   db: Db,
   id: string,
@@ -163,7 +162,6 @@ export function setArchived(db: Db, id: string, archived: boolean): boolean {
   return changes === 1;
 }
 
-/** Its shots and takes go with it, by ON DELETE CASCADE. */
 export function deleteScene(db: Db, id: string): boolean {
   return db.prepare("DELETE FROM scenes WHERE id = ?").run(id).changes === 1;
 }

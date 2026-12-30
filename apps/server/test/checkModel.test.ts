@@ -34,7 +34,6 @@ const check = (name: string, signal = new AbortController().signal, key: string 
     },
   );
 
-/** Never answers; rejects like the real fetch when its signal is aborted. */
 const hang: typeof fetch = (_url, init) =>
   new Promise((_resolve, reject) => {
     init?.signal?.addEventListener("abort", () =>

@@ -36,7 +36,6 @@ export function editShot(db: Db, shotId: string, edit: UpdateShot): EditResult {
   if (issues.length > 0) return { status: "invalid", fields: issuesByField(edited, issues) };
 
   const effect = editEffect(shot, edit);
-  // Accepting a line as it is changes no value, but clears its issues.
   const clearsIssues = edited.breakdownIssues.length < shot.breakdownIssues.length;
   if (effect === "none" && !clearsIssues) return { status: "unchanged" };
 
@@ -58,7 +57,6 @@ function applyEdit(shot: Shot, edit: UpdateShot, characters: readonly Character[
   };
 }
 
-/** A take that has not started yet follows the edit; it keeps its place in the queue. */
 function save(db: Db, edited: Shot, characters: readonly Character[]): void {
   db.transaction(() => {
     saveShotEdit(db, edited);
@@ -66,7 +64,6 @@ function save(db: Db, edited: Shot, characters: readonly Character[]): void {
   })();
 }
 
-/** The approval was given to a shot of the old duration, so it has to be given again. */
 function saveKeepingTakes(db: Db, edited: Shot, isDurationNew: boolean): void {
   db.transaction(() => {
     saveUnseenEdit(db, edited);

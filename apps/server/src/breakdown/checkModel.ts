@@ -8,10 +8,6 @@ const TIMEOUT_MS = 10_000;
 /** Anything else can only be a typo, and could change the address of the request. */
 const MODEL_NAME = /^(?:models\/)?[a-z0-9]+(?:[._-][a-z0-9]+)*$/i;
 
-/**
- * Resolves when the model exists and can generate. Rejects with an LlmError:
- * `model_not_found` is about the name, any other code means it could not be checked.
- */
 export type CheckModel = (name: string, signal: AbortSignal) => Promise<void>;
 
 export function createModelCheck(apiKey: string | null): CheckModel {

@@ -267,7 +267,6 @@ describe("a generation without an answer", () => {
   });
 });
 
-/** SQLITE_FULL may pass, SQLITE_CORRUPT never does. */
 function breakWrites(code: "SQLITE_FULL" | "SQLITE_CORRUPT", condition: string): void {
   db.function("fail_write", () => {
     throw new Database.SqliteError("broken write", code);

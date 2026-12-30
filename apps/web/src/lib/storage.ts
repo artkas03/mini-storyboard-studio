@@ -1,4 +1,3 @@
-/** Remembers small conveniences only, so a browser that forbids storage loses nothing important. */
 export const localStore = {
   get(key: string): string | null {
     try {

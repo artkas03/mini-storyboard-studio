@@ -39,7 +39,6 @@ export function useSceneList(archived: boolean) {
   return { list, query, nextPage };
 }
 
-/** The other list gets the scene from the server: nobody is looking at it now. */
 function withPending(list: SceneList, { type, scene }: SceneAction, archived: boolean): SceneList {
   const isLeaving = (type === "restore") === archived;
   if (!isLeaving || !list.scenes.some(({ id }) => id === scene.id)) return list;
@@ -72,7 +71,6 @@ export function useDeleteScene() {
       try {
         await deleteScene(sceneId);
       } catch (error) {
-        // Already deleted, for example in another tab.
         if (!isNotFound(error)) throw error;
       }
     },

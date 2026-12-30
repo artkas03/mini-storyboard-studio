@@ -52,7 +52,6 @@ export const QUEUE_PLUGINS: ProviderProps["plugins"] = (defaults) => [
   }),
 ];
 
-/** A waiting take cannot leave its group, so it never gets above a running one. */
 export const QUEUE_MODIFIERS = [
   RestrictToElement.configure({
     element: ({ source }) => source?.element?.closest(".queue-group") ?? null,

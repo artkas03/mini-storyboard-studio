@@ -17,9 +17,7 @@ export {
 } from "./speeches.ts";
 
 interface SourceWord extends Word {
-  /** Null when the scene has no recognisable cues, so the speaker is unknown. */
   speaker: string | null;
-  /** A shot line may not run from one speech to another. */
   speech: number;
   paragraph: number;
   /** Set for "Your wine" in the paragraph "Waiter: Your wine": these are not the speaker's words. */
@@ -27,14 +25,10 @@ interface SourceWord extends Word {
 }
 
 export interface DialogueCheck {
-  /** Same length and order as the input lines. */
   shotIssues: ValidationIssue[][];
   sceneIssues: ValidationIssue[];
-  /** For the user only: there is nothing the model could correct. */
   sceneWarnings: ValidationIssue[];
-  /** Spoken words of the scene that no shot has, not even in a changed form. */
   lostWords: number;
-  /** Speech of the scene that a shot has or that `sceneIssues` names as lost. */
   checkedSpeech: string;
 }
 
@@ -44,11 +38,6 @@ const NOT_CHECKED: ValidationIssue = {
     "Не вдалося розпізнати, де в тексті сцени репліки, тому їх не звірено повністю. Перевірте самостійно, чи нічого не загубилося і чи правильно вказано, хто говорить.",
 };
 
-/**
- * Checks that shot lines repeat the scene's words: none lost, changed, reordered or
- * given to another character. Punctuation and case are ignored, so a speech can be
- * split at any pause.
- */
 export function checkDialogue(
   sourceText: string,
   lines: readonly (ShotLine | null)[],
@@ -188,10 +177,7 @@ const isSpokenBy =
   (word) =>
     word.speaker === null || word.speaker === speaker;
 
-/**
- * Whether the next lines continue from the cursor up to the end of a paragraph. This
- * tells a continued speech from action that only starts with the same words.
- */
+/** Tells a continued speech from action that only starts with the same words. */
 function finishesParagraph(
   source: readonly SourceWord[],
   lines: readonly { line: ShotLine; run: readonly Word[] }[],
@@ -211,7 +197,6 @@ function finishesParagraph(
   return false;
 }
 
-/** The most likely place of a line in the scene, or -1. Places after the cursor go first. */
 function findLine(
   source: readonly SourceWord[],
   run: readonly Word[],

@@ -16,7 +16,6 @@ interface AllCharactersProps {
 export function AllCharacters(props: AllCharactersProps) {
   const { hiddenCount, inScene, others, onChoose, ref } = props;
   const label = TEXTS.character.all(hiddenCount);
-  // The dialog takes the focus then, not the button.
   const isChosen = useRef(false);
 
   const choose = (id: string | null) => {

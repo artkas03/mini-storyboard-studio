@@ -190,7 +190,6 @@ it("keeps the untouched text when the scene is deleted meanwhile", async () => {
   act(() => FakeEventSource.last.send({ type: "scene.deleted", data }));
   act(() => FakeEventSource.last.connect());
 
-  // The news about the key draws the page again, and it finds out that the scene is gone.
   await waitFor(() => expect(server.count(SCENE)).toBe(2));
   await waitFor(() => expect(screen.queryByText(NOTE)).toBeNull());
   expect(field().value).toBe(TEXT);
@@ -287,7 +286,6 @@ describe("the explanation of the app", () => {
     ["in a new version", FROM, sceneList([])],
   ])("is hidden %s", async (_, path, scenes) => {
     open(path, { [LIST]: [() => json(scenes)] });
-    // The archive's number comes with the list.
     await screen.findByRole("button", { name: `Архів${scenes.archivedCount}` });
     expect(intro()).toBeNull();
   });

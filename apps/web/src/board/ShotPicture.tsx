@@ -68,7 +68,6 @@ export function EnlargeButton({ n, onClick }: { n: number; onClick: () => void }
   );
 }
 
-/** A long line is marked in the text itself, other problems have only their reason to show. */
 function problemOf(shot: ShotView): string | null {
   const issue = shot.issues.find(({ code }) => code !== "line_too_long");
   if (issue) return issue.message;

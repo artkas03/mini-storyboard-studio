@@ -27,10 +27,7 @@ export function invalidFields(fields: Record<string, string>): HttpError {
   });
 }
 
-/**
- * Validates request data only. A failure to parse data from the database must stay
- * a 500 instead of looking like the user's mistake, hence no generic Zod handler.
- */
+/** No generic Zod handler: unreadable data from the database must stay a 500. */
 export function parseBody<T>(schema: ZodType<T>, body: unknown): T {
   const result = schema.safeParse(body);
   if (result.success) return result.data;

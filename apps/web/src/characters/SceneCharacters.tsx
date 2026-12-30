@@ -13,13 +13,11 @@ const SHORT_NAME = 8;
 export interface NamedId {
   id: string;
   name: string;
-  /** False for someone the AI made up: there is nothing to edit yet. */
   isListed: boolean;
   isInScene: boolean;
 }
 
 interface SceneCharactersProps {
-  /** Ids from the shots of the scene; the AI may name someone who is not in the list. */
   idsInScene: readonly string[];
   characters: readonly Character[];
 }
@@ -64,7 +62,6 @@ export function SceneCharacters({ idsInScene, characters }: SceneCharactersProps
             <li
               className="flex min-w-0 items-center"
               key={character.id}
-              // Long names give way first.
               style={{ flexShrink: Math.max(0, character.name.length - SHORT_NAME) }}
             >
               <CharacterName character={character} onEdit={() => open(character.id, false)} />

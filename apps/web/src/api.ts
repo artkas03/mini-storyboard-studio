@@ -44,7 +44,6 @@ export class ApiRequestError extends Error {
   }
 }
 
-/** The server reported success, but its data breaks the contract. Asking again will not help. */
 class UnexpectedAnswerError extends Error {}
 
 async function request<T>(schema: ZodType<T>, url: string, init?: RequestInit): Promise<T> {
@@ -203,7 +202,6 @@ export function errorMessage(error: unknown): string {
   return TEXTS.errors.noConnection;
 }
 
-/** Messages about the fields of a form. The server names nested ones as "line.text". */
 export function fieldErrors<Name extends string>(
   error: unknown,
   names: readonly Name[],

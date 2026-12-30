@@ -10,7 +10,6 @@ export interface TimeLimit {
   abandoned: AbortSignal;
 }
 
-/** Ends in time even if the work ignores its signal; a result after that goes nowhere. */
 export async function runInTime<T>(
   work: (signal: AbortSignal) => Promise<T>,
   { timeoutMs, cancelled, abandoned }: TimeLimit,

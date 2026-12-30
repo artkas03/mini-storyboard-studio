@@ -9,7 +9,6 @@ type ToastKind = "success" | "info" | "error";
 interface Toast {
   kind: ToastKind;
   text: ReactNode;
-  /** News about the same thing replaces what was said about it before. */
   about?: string;
   action?: { label: string; run: () => void };
 }
@@ -39,7 +38,6 @@ export function showToast(toast: Toast): void {
   set([...others, { ...toast, id: lastId, opener: document.activeElement }].slice(-MAX_SHOWN));
 }
 
-/** The same words about two things are two pieces of news, each with its own action. */
 const isSameNews = (a: Toast, b: Toast) =>
   a.about === b.about && (a.about !== undefined || (a.kind === b.kind && a.text === b.text));
 
@@ -71,7 +69,6 @@ export function Toaster() {
   return (
     <div className="pointer-events-none fixed inset-x-4 bottom-5 z-30 flex flex-col items-center gap-2">
       {cards(true)}
-      {/* Always mounted: a region that appears together with its text is often not read. */}
       <div aria-atomic={false} className="flex flex-col items-center gap-2" role="status">
         {cards(false)}
       </div>

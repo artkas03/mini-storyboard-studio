@@ -121,7 +121,6 @@ export const ShotCard = memo(function ShotCard(props: ShotCardProps) {
   );
 });
 
-/** An error is about what was shown then, not about a take that started later. */
 function useForgetOldError(
   { error, forgetError }: ReturnType<typeof useShotAction>,
   shot: ShotView,

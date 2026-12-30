@@ -56,7 +56,6 @@ export function ModelDialog(props: ModelDialogProps) {
         onSaved(saved);
         onClose();
       },
-      // Deleted in another tab: there is nothing to edit any more.
       onError: (error) => model && isNotFound(error) && onClose(),
     });
   };
@@ -90,7 +89,6 @@ export function ModelDialog(props: ModelDialogProps) {
                 value={draft[field]}
               />
             ))}
-            {/* In full: it may say how to set the key, which is too long for the footer. */}
             {save.error && Object.keys(refused).length === 0 && (
               <p className="text-[13px] leading-5 break-words text-destructive-text" role="alert">
                 {errorMessage(save.error)}

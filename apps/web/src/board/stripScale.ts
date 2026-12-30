@@ -1,5 +1,3 @@
-/** One scale for the segments and the ruler, so the border of a shot stands at its second. */
-
 const LABEL_GAP_PX = 32;
 const SMALL_TICK_GAP_PX = 4;
 const LABEL_STEPS = [5, 10, 30];
@@ -50,7 +48,6 @@ export function rulerTicks(total: number, width: number): Tick[] {
     return {
       second: at,
       isLong: at % longStep === 0,
-      // Centred on its tick, so the last one may not fit.
       hasLabel: at % labelStep === 0 && (at === 0 || at * second + halfLabel <= width),
     };
   });

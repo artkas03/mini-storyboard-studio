@@ -12,7 +12,6 @@ import { findMissingLines } from "./sceneLines.ts";
 
 const answerLineSchema = z.object({
   speaker: z.string().min(1).describe("Character name"),
-  // May come back empty; toDrafts turns that into "nobody speaks".
   text: z.string(),
 });
 
@@ -48,7 +47,6 @@ export type ShotDraft = Pick<
 
 export interface CheckedShot {
   draft: ShotDraft;
-  /** Recomputed on every read, so not stored. */
   limitIssues: ValidationIssue[];
   textIssues: ValidationIssue[];
 }
@@ -59,7 +57,6 @@ export type CheckedAnswer =
       usable: true;
       shots: CheckedShot[];
       sceneIssues: ValidationIssue[];
-      /** Stored for the user, but not counted as problems or sent to the model. */
       sceneWarnings: ValidationIssue[];
       problems: number;
       lostWords: number;
@@ -127,7 +124,6 @@ function toDrafts(shots: readonly AnswerShot[], characters: readonly Character[]
   const ids = new Map(characters.map((c) => [toNameKey(c.name), c.id]));
   const toId = (name: string) => ids.get(toNameKey(name)) ?? name;
 
-  // Outfits carry over between shots until the answer changes them.
   const wearing = new Map(characters.map((c) => [c.id, c.outfit]));
 
   return shots.map(({ outfits, line, source: _source, ...shot }) => {

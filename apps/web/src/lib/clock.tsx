@@ -5,7 +5,6 @@ export function formatSeconds(total: number): string {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
-/** Seconds since then. Only for small components: they render every second. */
 export function useElapsed(since: string): number {
   const [now, setNow] = useState(Date.now);
 

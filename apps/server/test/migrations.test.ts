@@ -25,7 +25,6 @@ afterEach(() => {
   rmSync(dir, { recursive: true, force: true });
 });
 
-/** Until models became records, the settings held the name itself. */
 function oldSettings(llmModel: string) {
   const { llmModelId: _model, reserveLlmModelId: _reserve, ...rest } = DEFAULT_SETTINGS;
   return { ...rest, wordsPerSecond: 3, llmModel };

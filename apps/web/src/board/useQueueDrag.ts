@@ -32,7 +32,6 @@ type Handlers = Pick<
   "onDragStart" | "onDragMove" | "onDragEnd"
 >;
 
-/** While a row is held, the panel shows the rows of that moment, whatever the server sends. */
 export function useQueueDrag(live: Rows, panel: Element | null) {
   const { mutate: move } = useMoveTake();
   const [drag, setDrag] = useState<Drag | null>(null);

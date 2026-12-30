@@ -8,7 +8,6 @@ const EVENT_TYPES = serverEventSchema.options.map((option) => option.shape.type.
 
 interface LiveHandlers {
   onEvent: (event: ServerEvent) => void;
-  /** Events are not repeated after a break, so everything must be read again. */
   onConnected: () => void;
 }
 
@@ -87,7 +86,6 @@ export class LiveUpdates {
       return;
     }
 
-    // What changed is unknown, so the only safe answer is to read everything.
     this.handlers.onConnected();
   }
 

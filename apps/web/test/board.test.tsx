@@ -46,7 +46,6 @@ const status = () => card().dataset.status;
 const button = (name: string) => within(card()).getByRole<HTMLButtonElement>("button", { name });
 const findButton = (name: string) => within(card()).queryByRole("button", { name });
 const press = (name: string) => fireEvent.click(button(name));
-/** The picture on the card; the button in its corner has the same name. */
 const largePictureButton = () =>
   screen.getAllByRole("button", { name: "Відкрити кадр шота 1 на весь екран" })[0] as HTMLElement;
 
@@ -236,7 +235,6 @@ describe("picture of a take", () => {
     finish(first);
     expect(pictures()).toHaveLength(3);
 
-    // One place fails: the picture is the same everywhere.
     const [image] = pictures();
     if (image) fireEvent.error(image);
     expect(pictures()).toHaveLength(0);
@@ -431,7 +429,6 @@ describe("the shown take around an approval", () => {
       [APPROVE]: [() => json(three({ approvedTakeId: "a" }))],
     });
     press("Дубль 1");
-    // A take that arrives now does not change the picture under the pointer.
     sendShot(three({ approvedTakeId: "b" }));
     await waitFor(() => expect(findButton("Дубль 3")).toBeTruthy());
     expect(shown()).toEqual(["Дубль 1"]);
@@ -529,7 +526,6 @@ it('counts for "generate all" exactly the shots that the server would start', as
   render(<App client={createQueryClient()} />);
   fireEvent.click(await screen.findByRole("button", { name: "Згенерувати всі, шотів: 4" }));
 
-  // Shown as waiting before the server answers: the same shots, and no others.
   await waitFor(() =>
     expect(screen.getAllByRole("article").map((card) => card.dataset.status)).toEqual([
       "queued",
@@ -647,7 +643,6 @@ describe("large picture", () => {
   });
 
   it("zooms with the wheel between the whole picture and the largest one", async () => {
-    // The picture is 360×640, and so is the stage.
     vi.spyOn(HTMLImageElement.prototype, "naturalHeight", "get").mockReturnValue(640);
     vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(360);
     vi.spyOn(Element.prototype, "clientHeight", "get").mockReturnValue(640);
@@ -655,7 +650,6 @@ describe("large picture", () => {
     open();
     const wheel = (deltaY: number) => fireEvent.wheel(picture(), { deltaY });
 
-    // False: the page behind neither scrolls nor zooms.
     expect(wheel(-100)).toBe(false);
     expect(scale()).toBeCloseTo(1.22, 2);
     wheel(-100);
@@ -783,7 +777,6 @@ describe("a dialog opened again", () => {
 });
 
 describe("edit dialog", () => {
-  // The page behind an open dialog is hidden, so only the dialog is searched.
   const button = (name: string) => screen.getByRole<HTMLButtonElement>("button", { name });
   const press = (name: string) => fireEvent.click(button(name));
   const field = (name: string) => screen.getByLabelText<HTMLInputElement>(name);

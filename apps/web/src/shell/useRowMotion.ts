@@ -11,7 +11,6 @@ interface Motion {
   leaving: SceneListItem | null;
 }
 
-/** Fades a single row in or out. Rows that come or go together just appear or disappear. */
 export function useRowMotion(scenes: readonly SceneListItem[]) {
   const [motion, setMotion] = useState<Motion>({ scenes, entering: null, leaving: null });
   if (motion.scenes !== scenes) setMotion(nextMotion(motion, scenes));

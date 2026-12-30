@@ -11,7 +11,6 @@ interface TakePictureProps {
   picture: Picture;
   label: string;
   isStale: boolean;
-  /** Something else in the frame already shows that work goes on. */
   isBusy?: boolean;
   isPressed?: boolean;
   isWhole?: boolean;

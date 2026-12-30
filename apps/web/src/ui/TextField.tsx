@@ -8,12 +8,10 @@ interface TextFieldProps {
   onChange: (value: string) => void;
   hint?: string | undefined;
   error?: string | undefined;
-  /** What another tab wrote here meanwhile. */
   news?: string | undefined;
   placeholder?: string;
   isMultiline?: boolean;
   isFirst?: boolean;
-  /** Keeps the focus, unlike a disabled field. */
   isLocked?: boolean;
 }
 

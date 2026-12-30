@@ -10,7 +10,6 @@ interface BoardFrameProps {
   children: ReactNode;
 }
 
-/** The places of the board; the waiting page has the same ones, so a ready scene moves nothing. */
 export function BoardFrame({ header, remarks, queue, children }: BoardFrameProps) {
   const bar = useMeasured("offsetHeight");
 

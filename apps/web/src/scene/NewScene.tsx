@@ -15,7 +15,6 @@ interface NewSceneProps {
 
 export function NewScene({ from }: NewSceneProps) {
   const source = useQuery({ ...sceneQuery(from ?? ""), enabled: from !== null });
-  // Kept, so that nothing happens to the text when that scene is deleted meanwhile.
   const [prefill, setPrefill] = useState<string | null>(null);
   const [typed, setTyped] = useState<string | null>(null);
   if (prefill === null && source.data) setPrefill(source.data.scene.sourceText);
@@ -35,7 +34,6 @@ export function NewScene({ from }: NewSceneProps) {
   return (
     <main className="mx-auto max-w-[1180px] px-6 pt-8 pb-12 max-[560px]:px-3">
       <PageTitle>{isNewVersion ? TEXTS.newScene.versionTitle : TEXTS.newScene.title}</PageTitle>
-      {/* Always there: the list comes later than the form, which must not move. */}
       <p className="mb-3 min-h-5 text-sm leading-5 text-muted-foreground">
         {isFirstVisit && from === null && (
           <span className="fade-in">{TEXTS.newScene.intro}</span>

@@ -15,10 +15,7 @@ interface ShotButtonsProps {
   onEdit: () => void;
 }
 
-/**
- * "Approve" is the last one: when it disappears, no other button comes under the pointer, so
- * the second click of a double click does nothing.
- */
+/** "Approve" is the last one, so its disappearance puts no other button under a double click. */
 export function ShotButtons({ shot, status, shown, pictureStatus, onAction, onEdit }: ShotButtonsProps) {
   const shotId = shot.id;
   const label = generateLabel(shot);

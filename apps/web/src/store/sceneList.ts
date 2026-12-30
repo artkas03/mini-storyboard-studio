@@ -9,7 +9,6 @@ export type ListChange =
 
 type Position = Pick<SceneListItem, "createdAt" | "id">;
 
-/** The order of the server: newest first, compared as strings. */
 export function comparePositions(a: Position, b: Position): number {
   if (a.createdAt !== b.createdAt) return a.createdAt > b.createdAt ? -1 : 1;
   if (a.id === b.id) return 0;
@@ -46,7 +45,6 @@ export const withoutScene = (list: SceneList, sceneId: string): SceneList => ({
   scenes: list.scenes.filter(({ id }) => id !== sceneId),
 });
 
-/** An older scene comes with its own page. */
 function isLoadedPart({ scenes, nextCursor }: SceneList, scene: Position): boolean {
   const last = scenes.at(-1);
   return nextCursor === null || (last !== undefined && comparePositions(scene, last) <= 0);
@@ -77,7 +75,6 @@ export const sceneListQuery = (archived: boolean) =>
     },
   });
 
-/** From the first page to where the list has been read before, so that it keeps its length. */
 async function readLoadedPart(
   archived: boolean,
   getLoaded: () => SceneList | undefined,

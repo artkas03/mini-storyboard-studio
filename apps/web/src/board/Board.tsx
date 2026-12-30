@@ -27,7 +27,6 @@ export function Board({ detail }: { detail: SceneDetail }) {
   const { data: settings } = useQuery(settingsQuery);
   const { data: characters = NO_CHARACTERS } = useQuery(charactersQuery);
 
-  // Not in the cards: "approve all" sends exactly what they show.
   const { picks, pick } = usePicks(shots);
   const approvals = useApprovable(shots, picks);
 
@@ -59,7 +58,6 @@ export function Board({ detail }: { detail: SceneDetail }) {
   );
 }
 
-/** Built once, so that unchanged cards are not rendered again. */
 const ENTRANCE_DELAYS = Array.from({ length: ENTRANCE_ITEMS }, (_, index) => ({
   animationDelay: `${index * ENTRANCE_STEP_MS}ms`,
 }));

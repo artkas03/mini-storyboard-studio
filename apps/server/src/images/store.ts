@@ -7,12 +7,7 @@ export interface StoredImage {
   contentType: string;
 }
 
-/** Our own images, one per take: the generator's links may expire. */
 export interface ImageStore {
-  /**
-   * Throws ImageSourceError when `imageUrl` gives no usable image. Leaves no file when it
-   * fails or `signal` is aborted before it ends.
-   */
   save(takeId: string, imageUrl: string, signal: AbortSignal): Promise<void>;
   read(takeId: string): Promise<StoredImage | null>;
   remove(takeId: string): Promise<void>;

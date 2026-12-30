@@ -9,7 +9,6 @@ import { type EditDraft, twinsOf, type WordCount } from "./editDraft.ts";
 
 interface EditFieldProps {
   error: string | undefined;
-  /** What another tab wrote here meanwhile. */
   news: string | undefined;
 }
 
@@ -162,14 +161,12 @@ interface LineFieldsProps extends EditFieldProps {
   children: ReactNode;
 }
 
-/** The text of a silent shot is hidden, not cleared: it is back with the speaker. */
 export function LineFields(props: LineFieldsProps) {
   const { draft, words, characters, error, news, onChange, onReplace, children } = props;
   const speakerId = useId();
   const textId = useId();
   const errorId = useId();
   const { speaker, text } = draft;
-  // Someone who is also in the frame is replaced there.
   const twins = draft.characters.includes(speaker) ? [] : twinsOf([speaker], characters);
   const isUnknown = speaker !== "" && !characters.some((c) => c.id === speaker);
 

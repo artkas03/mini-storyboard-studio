@@ -6,7 +6,6 @@ import { getProgress } from "../repositories/shots.ts";
 const PAGE_SIZE = 30;
 
 export function readSceneList(db: Db, archived: boolean, after: ScenePosition | null): SceneList {
-  // One more than a page shows whether there is a next one.
   const found = listScenes(db, { archived, after, limit: PAGE_SIZE + 1 });
   const page = found.slice(0, PAGE_SIZE);
   const last = page.at(-1);

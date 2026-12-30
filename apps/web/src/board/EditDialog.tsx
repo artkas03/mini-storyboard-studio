@@ -137,7 +137,6 @@ function EditContent(props: EditDialogProps) {
           onSubmit={onSubmit}
           ref={form}
         >
-          {/* The same height with any fields: the buttons never move away from the pointer. */}
           <div className="flex h-[min(640px,calc(100vh-188px))]">
             <Frame onPick={onPick} picture={picture} shot={shot} shown={shown} />
             <div className="flex min-w-0 flex-1 flex-col gap-5 overflow-y-auto p-6 [&>*]:shrink-0">
@@ -229,7 +228,6 @@ function Frame({ shot, shown, picture, onPick }: FrameProps) {
         />
       )}
       {picture.status === "loaded" && <EnlargeButton n={shot.n} onClick={enlarge} />}
-      {/* Without approval: saving the edits would remove it. */}
       <Dialog onOpenChange={setEnlarged} open={isEnlarged && shown !== undefined}>
         {shown && <PictureDialog onPick={onPick} shot={shot} shown={shown} />}
       </Dialog>

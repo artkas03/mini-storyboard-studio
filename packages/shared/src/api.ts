@@ -36,7 +36,6 @@ export const shotViewSchema = shotSchema
   .omit({ breakdownIssues: true })
   .extend({
     issues: z.array(validationIssueSchema),
-    /** Oldest first. */
     takes: z.array(takeSchema),
   });
 export type ShotView = z.infer<typeof shotViewSchema>;
@@ -58,7 +57,6 @@ export const sceneListItemSchema = sceneSchema
   .extend({ progress: sceneProgressSchema });
 export type SceneListItem = z.infer<typeof sceneListItemSchema>;
 
-/** Newest first: by `createdAt`, then by `id`, both descending. */
 export const sceneListSchema = z.object({
   scenes: z.array(sceneListItemSchema),
   nextCursor: z.string().nullable(),
@@ -95,13 +93,8 @@ export const updateShotSchema = z
   .refine((edit) => Object.values(edit).some((value) => value !== undefined), "Немає змін");
 export type UpdateShot = z.infer<typeof updateShotSchema>;
 
-/** `keeps_takes`: the pictures stay valid, but the shot has to be approved again. */
 export type EditEffect = "none" | "keeps_takes" | "outdates_takes";
 
-/**
- * What an edit does to the takes of a shot. Compares values, not the fields that were sent,
- * and ignores spaces around texts, so a form can pass its values as they are.
- */
 export function editEffect(
   shot: Pick<ShotView, "action" | "line" | "duration" | "characters">,
   edit: UpdateShot,
@@ -122,7 +115,6 @@ function isSameLine(a: ShotView["line"], b: ShotView["line"]): boolean {
   return a?.speaker === b?.speaker && a?.text.trim() === b?.text.trim();
 }
 
-/** The order counts: people are described in it. */
 function isSameList(a: readonly string[], b: readonly string[]): boolean {
   return a.length === b.length && a.every((item, index) => item === b[index]);
 }
@@ -146,7 +138,6 @@ function describeLook(id: string, shot: Outfits, characters: readonly Character[
   return `${character?.look ?? ""}; wearing ${outfit ?? ""}`;
 }
 
-/** False when a person had another look at the time; a new name alone does not count. */
 function showsCurrentLooks({ prompt }: Take, shot: ShotView, characters: readonly Character[]) {
   return shot.characters.every((id) =>
     prompt.includes(`: ${describeLook(id, shot, characters)}\n`),
@@ -154,9 +145,8 @@ function showsCurrentLooks({ prompt }: Take, shot: ShotView, characters: readonl
 }
 
 /**
- * The takes that become outdated when the shot loses its approval, by hand or by a new
- * duration. An approved shot keeps its version when a character gets a new look; without
- * the approval the pictures with the old look would count as current.
+ * An approved shot keeps its version when a character gets a new look. Without the approval
+ * the pictures with the old look would count as current.
  */
 export function takesLostWithApproval(shot: ShotView, characters: readonly Character[]): Take[] {
   if (shot.approvedTakeId === null) return [];
@@ -166,7 +156,6 @@ export function takesLostWithApproval(shot: ShotView, characters: readonly Chara
   );
 }
 
-/** One line of the image prompt describes one person, so line breaks become spaces. */
 const characterText = (missing: string, max: number) =>
   z
     .string(missing)
@@ -211,7 +200,6 @@ const modelFields = {
     .max(MODEL_TEXT_MAX, MODEL_TEXT_TOO_LONG),
   name: z
     .string("Вкажіть модель Gemini")
-    // Google also shows names as "models/…", which is the same model.
     .overwrite((name) => name.trim().replace(/^models\//i, ""))
     .min(1, "Вкажіть модель Gemini")
     .max(MODEL_TEXT_MAX, MODEL_TEXT_TOO_LONG),
@@ -241,7 +229,6 @@ const approvalPairSchema = z.strictObject(
 );
 export type ApprovalPair = z.infer<typeof approvalPairSchema>;
 
-/** The takes that the page shows. Also undoes an earlier answer: send its `approved` back. */
 export const approvalListSchema = z.strictObject(
   { approvals: z.array(approvalPairSchema, "Вкажіть список дублів") },
   UNKNOWN_FIELDS,
@@ -291,10 +278,6 @@ export function takeRefusal(shot: ShotView, takeId: string): TakeRefusal | null 
   return null;
 }
 
-/**
- * Why "approve all" leaves the shot out; null when it approves the take. Stricter than an
- * approval by hand: it takes no shot where another picture is on its way or was not made.
- */
 export function approveAllRefusal(shot: ShotView, takeId: string): ApprovalSkipReason | null {
   if (shot.approvedTakeId !== null) return "already_approved";
 
@@ -310,7 +293,6 @@ export function isIncludedInRunAll(shot: ShotView): boolean {
     (take) => take.status === "done" && take.shotVersion === shot.version,
   );
 
-  // The user asked for another take and did not get it.
   const lacksRequestedTake =
     shot.approvedTakeId === null && shot.takes.at(-1)?.status === "error";
 
@@ -337,7 +319,6 @@ export type QueueItem = z.infer<typeof queueItemSchema>;
 export const queueSchema = z.object({ items: z.array(queueItemSchema) });
 export type Queue = z.infer<typeof queueSchema>;
 
-/** Null puts the take first among the waiting ones. */
 export const moveTakeSchema = z.strictObject(
   { afterTakeId: z.string("Вкажіть місце в черзі").min(1, "Вкажіть місце в черзі").nullable() },
   UNKNOWN_FIELDS,

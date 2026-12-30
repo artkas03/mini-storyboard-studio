@@ -11,7 +11,6 @@ export interface LlmRequest {
   messages: LlmMessage[];
   jsonSchema: unknown;
   signal: AbortSignal;
-  /** Called when the provider has answered, also when the answer is then refused. */
   onDetails?: (details: LlmAnswerDetails) => void;
 }
 
@@ -26,10 +25,6 @@ export interface LlmClient {
   generate(request: LlmRequest): Promise<string>;
 }
 
-/**
- * The request itself failed, so there is no answer to correct. It does not use up a
- * correction attempt. `message` is shown to the user.
- */
 export class LlmError extends Error {
   constructor(
     readonly code: BreakdownErrorCode,

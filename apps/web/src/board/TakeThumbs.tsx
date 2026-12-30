@@ -9,7 +9,6 @@ interface TakeThumbsProps {
   shot: ShotView;
   shownId: string | undefined;
   onPick: (take: Take) => void;
-  /** With it only the tiles that fit are here, and the last one opens all takes. */
   onShowAll?: () => void;
 }
 

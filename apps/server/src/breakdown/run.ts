@@ -4,7 +4,6 @@ import { withDeadline } from "./deadline.ts";
 import { type LlmAnswerDetails, type LlmClient, LlmError, type LlmMessage } from "./llm.ts";
 import { buildCorrectionPrompt, buildScenePrompt, buildSystemPrompt } from "./prompt.ts";
 
-/** For all requests together, so that slow corrections do not add up. */
 const BREAKDOWN_TIMEOUT_MS = 300_000;
 
 export type UsableAnswer = Extract<CheckedAnswer, { usable: true }>;
@@ -12,14 +11,12 @@ export type UsableAnswer = Extract<CheckedAnswer, { usable: true }>;
 export interface BreakdownResult {
   answer: UsableAnswer | null;
   model: string | null;
-  /** Set when a correction request failed, so corrections ended early. */
   interruption: LlmError | null;
   rejection: string | null;
 }
 
 export interface BreakdownContext extends CheckContext {
   model: string;
-  /** Takes over for the rest of the breakdown when `model` is overloaded, silent or out of quota. */
   reserveModel: string | null;
 }
 
@@ -33,11 +30,6 @@ export interface RequestReport extends LlmAnswerDetails {
   reason?: string;
 }
 
-/**
- * First request plus up to `llmCorrectionAttempts` corrections. A request repeated with
- * the reserve model is not a correction. An LlmError passes through only while there is
- * no usable answer to keep.
- */
 export function runBreakdown(
   llm: LlmClient,
   context: BreakdownContext,
@@ -107,7 +99,6 @@ interface Reply {
   report: (result: Outcome) => void;
 }
 
-/** Sends requests to the main model until it lets us down once, then to the reserve one. */
 function createSender(
   llm: LlmClient,
   context: BreakdownContext,

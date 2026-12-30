@@ -13,9 +13,7 @@ import { SAMPLE_SCENE } from "./sample.ts";
 interface SceneFormProps {
   text: string;
   onChange: (text: string) => void;
-  /** Any other text would be lost with the page, so leaving asks first. */
   savedText: string;
-  /** The text of a scene that could not be split: that scene is retried instead. */
   isAlreadySent?: boolean;
   isNewVersion?: boolean;
   isFocused?: boolean;
@@ -24,7 +22,6 @@ interface SceneFormProps {
 
 export function SceneForm(props: SceneFormProps) {
   return (
-    // The same gap as on the board: the wires are drawn for it.
     <div className="flex flex-wrap items-start gap-6">
       <CharactersCard />
       <TextForm {...props} />
@@ -60,7 +57,6 @@ function TextForm(props: SceneFormProps) {
 
   const insertSample = () => {
     change(SAMPLE_SCENE);
-    // The pressed button disappears.
     field.current?.focus({ preventScroll: true });
   };
 

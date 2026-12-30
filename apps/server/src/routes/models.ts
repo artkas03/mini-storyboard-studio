@@ -51,7 +51,6 @@ export function modelRoutes(app: FastifyInstance, db: Db, checkModel: CheckModel
   });
 }
 
-/** Aborted when the page is closed or the server stops, so that no check outlives them. */
 function whenClosed(reply: FastifyReply): AbortSignal {
   const closed = new AbortController();
   reply.raw.once("close", () => closed.abort());

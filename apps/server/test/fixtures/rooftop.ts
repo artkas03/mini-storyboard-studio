@@ -36,7 +36,6 @@ export interface AnswerShot {
   source?: number[];
 }
 
-/** Claims every line of any test scene, so that only tests about lost lines have to care. */
 const ALL_LINES = Array.from({ length: 100 }, (_, i) => i + 1);
 
 const maya = { character: "maya", outfit: "red silk slip dress" };

@@ -48,10 +48,7 @@ export class BreakdownService {
     return true;
   }
 
-  /**
-   * Nothing is saved or announced for the scene after this call, so there is nothing to
-   * wait for: every step checks the signal first. Does nothing when no breakdown runs.
-   */
+  /** Nothing to wait for: every step checks the signal before it saves or announces anything. */
   cancel(sceneId: string): void {
     this.running.get(sceneId)?.abort.abort();
   }
@@ -68,7 +65,6 @@ export class BreakdownService {
       await this.split(sceneId, signal);
     } catch (error) {
       if (signal.aborted) return;
-      // The scene stays `processing` until the next start marks it as interrupted.
       this.log.error({ sceneId, err: error }, "A failed breakdown could not be saved");
       return;
     }

@@ -81,7 +81,6 @@ export function findSceneId(db: Db, shotId: string): string | null {
   return row?.sceneId ?? null;
 }
 
-/** Saves only what the pictures do not show, so the version stays. */
 export function saveUnseenEdit(
   db: Db,
   { id, duration, breakdownIssues }: Pick<Shot, "id" | "duration" | "breakdownIssues">,
@@ -93,7 +92,6 @@ export function saveUnseenEdit(
   );
 }
 
-/** The new version makes every finished take stale, so the approval goes with it. */
 export function saveShotEdit(db: Db, shot: EditableShot): void {
   db.prepare(
     `UPDATE shots SET action = @action, line = @line, duration = @duration,

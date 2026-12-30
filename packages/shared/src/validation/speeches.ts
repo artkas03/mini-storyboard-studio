@@ -10,7 +10,6 @@ export interface Speech {
   paragraphs: string[];
 }
 
-/** What a character may be called, or their speeches would not be found in a scene. */
 export const NAME_PATTERN = String.raw`\p{L}[\p{L}\p{N} .'’‘-]{0,40}`;
 
 // Pasted text may keep Markdown bold: "**CLAIRE**" or "**CLAIRE:** text".
@@ -75,12 +74,10 @@ export function parseDialogue(sourceText: string, characters: readonly Character
 }
 
 export interface UnlistedSpeech {
-  /** As written in the scene. May turn out to be a direction such as "LATER". */
   name: string;
   text: string;
 }
 
-/** What people outside the character list say: a name in capitals and one paragraph after it. */
 export function parseUnlistedSpeeches(
   sourceText: string,
   characters: readonly Character[],
@@ -112,24 +109,20 @@ export function parseUnlistedSpeeches(
     .filter(({ text }) => text !== "");
 }
 
-/** Such as "WAITER: Your wine." when no listed character is called that. */
 export function startsUnlistedSpeech(line: string, characters: readonly Character[]): boolean {
   const { name, text, isUpper } = readCue(line.normalize("NFC").trim());
   return (isUpper || TITLE_CASE_NAME.test(name)) && Boolean(text) && !isListed(name, characters);
 }
 
-/** Such as "maya: Hi." or "Waiter: Your wine.", whoever is in the character list. */
 export function startsWithName(line: string): boolean {
   return Boolean(readCue(line.normalize("NFC").trim()).text);
 }
 
-/** The stranger's name if a paragraph of a listed character looks like "Waiter: Your wine." */
 export function findStranger(paragraph: string): string | null {
   const { name, text } = readCue(paragraph);
   return text && (TITLE_CASE_NAME.test(name) || LOWER_CASE_NAME.test(name)) ? name : null;
 }
 
-/** Nothing to show or say: a heading, a direction, a name alone or a mark such as "(quietly)". */
 export function isDirection(line: string, characters: readonly Character[]): boolean {
   const text = toText([line.normalize("NFC")]);
   if (splitWords(text).length === 0 || ANY_CASE_HEADING.test(text)) return true;
@@ -168,9 +161,7 @@ function createStrangerTest(
 }
 
 interface Cue {
-  /** Empty if the line cannot be a cue. */
   name: string;
-  /** What follows the colon; null without a colon. */
   text: string | null;
   isUpper: boolean;
 }

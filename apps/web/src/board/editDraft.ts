@@ -23,7 +23,6 @@ export type FieldErrors = Partial<Record<EditField, string>>;
 export interface EditDraft {
   duration: string;
   action: string;
-  /** Empty when nobody speaks. */
   speaker: string;
   text: string;
   characters: string[];
@@ -57,7 +56,6 @@ export function limitErrors(
   const errors: FieldErrors = {};
   if (Number.isNaN(fields.duration)) return errors;
 
-  // Those with a twin in the list need no message: a button replaces them.
   const names = [...draft.characters, draft.speaker];
   const known = names.filter((name) => twinsOf([name], characters).length > 0);
   const ids = [...characters.map((c) => c.id), ...known];
@@ -93,10 +91,7 @@ function isEditField(value: unknown): value is EditField {
   return EDIT_FIELDS.some((field) => field === value);
 }
 
-/**
- * Only what Anya changed. A sent `line` clears the remarks of the breakdown, so an
- * untouched one is sent only when she accepts it.
- */
+/** A sent `line` clears the remarks of the breakdown, so an untouched one needs `acceptLine`. */
 export function changedFields(shot: ShotView, draft: EditDraft, acceptLine = false): UpdateShot {
   const { duration, action, line, characters } = toFields(draft);
   const edit: UpdateShot = {};
@@ -124,7 +119,6 @@ export function lossNote(
   return losses.filter(Boolean).join(" ") || null;
 }
 
-/** A take that only waits in the queue follows the edit, so it is not lost. */
 function pictureLoss(shot: ShotView): string | null {
   if (hasCurrentImage(shot)) return TEXTS.edit.outdatesPicture;
 
@@ -133,13 +127,11 @@ function pictureLoss(shot: ShotView): string | null {
   return isLost ? TEXTS.edit.outdatesGenerating : null;
 }
 
-/** Also a line that was typed and then hidden by "silent": it is not a change of the shot. */
 export function hasUnsavedText(shot: ShotView, draft: EditDraft): boolean {
   const isLineTyped = draft.text.trim() !== (shot.line?.text ?? "");
   return isLineTyped || Object.keys(changedFields(shot, draft)).length > 0;
 }
 
-/** The AI put someone in the shot who was not in the list then, and is there by now. */
 function twinOf(name: string, characters: readonly Character[]): Character | undefined {
   if (characters.some(({ id }) => id === name)) return undefined;
   return characters.find((character) => toNameKey(character.name) === toNameKey(name));

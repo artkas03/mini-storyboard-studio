@@ -10,7 +10,6 @@ interface FormFooterProps {
   onCancel: () => void;
 }
 
-/** Keeps its height with any message, so the buttons stay under the pointer. */
 export function FormFooter(props: FormFooterProps) {
   const { error, note, isBlocked, isBusy, submitLabel = TEXTS.edit.save, onCancel } = props;
 
@@ -30,7 +29,6 @@ export function FormFooter(props: FormFooterProps) {
       <Button onClick={onCancel} variant="outline">
         {TEXTS.edit.cancel}
       </Button>
-      {/* While busy not `disabled`: it would lose the focus. */}
       <Button
         aria-busy={isBusy}
         aria-disabled={isBusy}

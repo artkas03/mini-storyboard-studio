@@ -4,7 +4,6 @@ export type PictureStatus = "loading" | "loaded" | "failed";
 
 interface PictureState {
   status: PictureStatus;
-  /** Grows with every reload, so that all frames ask for the picture again. */
   attempt: number;
 }
 

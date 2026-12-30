@@ -24,10 +24,8 @@ export interface CharacterTarget {
 
 interface CharacterDialogProps {
   target: CharacterTarget | null;
-  /** The scene already has its shots, and its page shows only the names of the characters. */
   isInSplitScene?: boolean;
   onClose: () => void;
-  /** Null when the focus goes back to the opener. */
   getNextFocus?: () => HTMLElement | null;
 }
 
@@ -45,7 +43,6 @@ function Content({ id, isInSplitScene = false, onClose, getNextFocus }: ContentP
   const { data: characters = [] } = useQuery(charactersQuery);
   const current: Draft = characters.find((character) => character.id === id) ?? EMPTY;
   const [opened] = useState(current);
-  // Only what was typed: the other fields follow the character when another tab changes it.
   const [edits, setEdits] = useState<Partial<Draft>>({});
   const draft: Draft = { ...current, ...edits };
   const [invalid, setInvalid] = useState<Partial<Draft> | null>(null);
@@ -75,7 +72,6 @@ function Content({ id, isInSplitScene = false, onClose, getNextFocus }: ContentP
     save.mutate(id === null ? { id, fields: parsed.data } : { id, fields }, {
       onSuccess: (saved) => {
         onClose();
-        // The other pages show the whole character right away.
         if (!isInSplitScene) return;
 
         const text = id === null ? TEXTS.character.created : TEXTS.character.saved;

@@ -41,7 +41,6 @@ export function useDeleteModel() {
       try {
         await deleteModel(id);
       } catch (error) {
-        // Already deleted, for example in another tab.
         if (!isNotFound(error)) throw error;
       }
     },
@@ -51,7 +50,6 @@ export function useDeleteModel() {
     },
     onError: (error, { id }) => {
       showToast({ kind: "error", text: errorMessage(error), about: id });
-      // Another tab may have chosen this model.
       void client.invalidateQueries({ queryKey: modelsQuery.queryKey });
       void client.invalidateQueries({ queryKey: settingsQuery.queryKey });
     },

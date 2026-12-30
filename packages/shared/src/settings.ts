@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { formatNumber } from "./validation/words.ts";
 
-/** App-wide and deliberately not a setting. */
 export const MAX_CONCURRENT_GENERATIONS = 3;
 
 const rangeError = (name: string, min: number, max: number) =>

@@ -9,7 +9,6 @@ interface PictureImageProps {
   isWhole?: boolean;
 }
 
-/** Stays empty until its picture is loaded: another take in its place would lie. */
 export function PictureImage({ picture, className, isWhole = false }: PictureImageProps) {
   const { url, status, attempt, finish } = picture;
   const image = useRef<HTMLImageElement>(null);
@@ -22,7 +21,6 @@ export function PictureImage({ picture, className, isWhole = false }: PictureIma
 
   if (!url) return null;
 
-  // Both are ready, so one can fade into the other.
   const fill = cn("absolute inset-0 size-full", isWhole ? "object-contain" : "object-cover");
   const isReplacing = previous !== null && status === "loaded" && isLoaded(previous);
 

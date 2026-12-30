@@ -5,7 +5,6 @@ import { refreshQueuedTake, requeueInterruptedTakes } from "../repositories/take
 import { readShot } from "../shots/views.ts";
 import { buildImagePrompt } from "./prompt.ts";
 
-/** A shot edited during the interrupted generation gets its new prompt, not a stale image. */
 export function requeueInterrupted(db: Db): void {
   db.transaction(() => {
     const outdatedShotIds = requeueInterruptedTakes(db);

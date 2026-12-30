@@ -55,7 +55,6 @@ export function approveAll(
   return result;
 }
 
-/** Removes only the given approvals: a shot where another take was approved later keeps it. */
 export function undoApprovals(db: Db, sceneId: string, pairs: readonly ApprovalPair[]): string[] {
   return db.transaction(() =>
     pairs
@@ -79,7 +78,6 @@ export function withdrawApproval(db: Db, shotId: string): boolean {
   })();
 }
 
-/** The version is raised, and the other current takes go along with it. */
 function outdate(db: Db, view: ShotView, lost: readonly Take[]): void {
   const shot = readShot(db, view.id);
   if (!shot || lost.length === 0) return;

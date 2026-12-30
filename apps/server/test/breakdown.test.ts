@@ -131,7 +131,6 @@ describe("the assignment scene", () => {
 
   it("carries outfits into later shots after they change", () => {
     const { shots } = check(validShots());
-    // The last shot of the fixture lists no outfits at all.
     expect(shots.at(-1)!.draft.outfits).toEqual({
       maya: "red silk slip dress, Claire's grey jacket",
       claire: "white shirt, grey trousers",
@@ -440,7 +439,6 @@ describe("correction loop", () => {
     expect(llm.requests[0]!.system).toContain("from 2 to 8 seconds");
     expect(codes(detail)[2]).toEqual([]);
 
-    // Existing shots stay as they are but are flagged when the limits change.
     await app!.inject({ method: "PUT", url: "/api/settings", payload: DEFAULT_SETTINGS });
     const again = (await app!.inject(`/api/scenes/${detail.scene.id}`)).json() as SceneDetail;
     expect(codes(again)[2]).toEqual(["duration_out_of_range"]);
@@ -642,7 +640,6 @@ describe("scene lifecycle", () => {
       const run = () => service.start(createScene(target, ROOFTOP_SCENE));
       return { service, log, seen, status, run };
     };
-    /** SQLITE_FULL may pass, SQLITE_CORRUPT never does. */
     const breakWrites = (code: "SQLITE_FULL" | "SQLITE_CORRUPT", ...statuses: string[]) => {
       db.function("fail_write", () => {
         throw new Database.SqliteError("broken write", code);

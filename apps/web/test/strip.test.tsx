@@ -113,7 +113,6 @@ it("puts each shot at its second and tells its duration and the total", async ()
     ["0%", "35%"],
     ["35%", "65%"],
   ]);
-  // Shown by CSS on hover and focus.
   expect(cells.map((cell) => cell?.querySelector(".strip-segment + .strip-time")?.textContent)).toEqual(
     ["3,5 с", "6,5 с"],
   );
@@ -139,6 +138,5 @@ it.each([
   expect(mark).toContain("text-approved");
   const marks = [...document.querySelectorAll("article header svg, .strip-segment svg, .node svg")]
     .filter((icon) => icon.outerHTML === mark);
-  // The cut, and for each approved shot its card and its segment.
   expect(marks).toHaveLength(1 + 2 * count);
 });

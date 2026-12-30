@@ -30,10 +30,7 @@ export interface AppDeps {
   logLevel?: "info" | "silent";
 }
 
-/**
- * Builds the app without opening a port, so tests can use app.inject. The caller owns `db`
- * and must already hold the port: recovery here resets work of any other running process.
- */
+/** The caller must already hold the port: recovery here resets work of any other running process. */
 export function buildApp({
   db,
   llm,

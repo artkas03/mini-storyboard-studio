@@ -25,7 +25,6 @@ export function Splitting({ scene }: { scene: Scene }) {
   );
 }
 
-/** As wide as the longer text, so the change moves nothing in the row. */
 function WaitingNote({ since }: { since: string }) {
   const isLong = useElapsed(since) >= USUAL_SECONDS;
 

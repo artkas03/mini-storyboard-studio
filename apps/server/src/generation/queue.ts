@@ -27,9 +27,7 @@ export interface QueueOptions {
 
 interface Job {
   sceneId: string;
-  /** The result is not needed any more. */
   cancel: AbortController;
-  /** The server stops and does not wait for the generator. */
   abandon: AbortController;
   done: Promise<void>;
 }
@@ -73,7 +71,6 @@ export class GenerationQueue {
     this.advance();
   }
 
-  /** Call after the scene is deleted from the database. */
   sceneDeleted(sceneId: string): void {
     for (const job of this.running.values()) {
       if (job.sceneId === sceneId) job.cancel.abort();
@@ -81,7 +78,6 @@ export class GenerationQueue {
     this.changes.queueUpdated();
   }
 
-  /** Takes left in `generating` are queued again by `recover` on the next start. */
   async stop(): Promise<void> {
     this.stopped = true;
     clearTimeout(this.retryTimer);
@@ -94,7 +90,6 @@ export class GenerationQueue {
     await Promise.all(jobs.map((job) => job.done));
   }
 
-  /** Never throws. Tries again by itself only while the database is unavailable. */
   private advance(): void {
     try {
       this.fillSlots();
@@ -118,7 +113,6 @@ export class GenerationQueue {
     }
   }
 
-  /** A take that can never be started ends with an error, so it does not block the queue. */
   private markStarted({ id }: QueuedTake): boolean {
     try {
       withShortLockWait(this.db, () => startTake(this.db, id));

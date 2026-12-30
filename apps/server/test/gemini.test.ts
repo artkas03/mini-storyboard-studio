@@ -26,7 +26,6 @@ function ask(onDetails?: LlmRequest["onDetails"]) {
     .catch((error: unknown) => error);
 }
 
-/** Never answers; rejects like the real fetch when its signal is aborted. */
 const hang: typeof fetch = (_url, init) =>
   new Promise((_resolve, reject) => {
     const fail = () => reject(new DOMException("This operation was aborted", "AbortError"));

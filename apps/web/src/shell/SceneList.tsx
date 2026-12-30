@@ -25,7 +25,6 @@ export function SceneList({ onNavigate }: SceneListProps) {
   const toggle = useRef<HTMLButtonElement>(null);
   const active = useSceneList(false);
   const shown = useSceneList(isArchive);
-  // The archive is read when it is opened first; the number stays meanwhile.
   const { archivedCount } = shown.list ?? active.list ?? {};
 
   return (
@@ -130,7 +129,6 @@ function Days({ isArchive, getFallback, onNavigate }: DaysProps) {
     }
   };
 
-  // Also between two pages, so that the spinner does not start anew with each.
   const isLoading = query.isPending || isLoadingPage || (cursorToLoad !== null && isNearEnd);
   const retry = query.isLoadingError ? () => void query.refetch() : () => loadNext();
 
@@ -277,7 +275,6 @@ function toggled(days: ReadonlySet<number>, start: number): ReadonlySet<number> 
   return next;
 }
 
-/** Always reports the current state first. */
 function watch(
   target: Element,
   options: IntersectionObserverInit,

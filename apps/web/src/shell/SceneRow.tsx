@@ -116,7 +116,6 @@ function SceneMenu({ scene, menu, onAction }: Pick<SceneRowProps, "scene" | "men
       <MenuContent
         collisionBoundary={menu.boundary}
         onCloseAutoFocus={(event) => {
-          // The action comes last: it may move the focus further.
           event.preventDefault();
           const action = chosen.current;
           chosen.current = null;

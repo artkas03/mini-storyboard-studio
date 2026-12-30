@@ -8,7 +8,6 @@ export function useSaveSettings() {
   return useMutation({
     mutationFn: saveSettings,
     onSuccess: async (saved) => {
-      // An answer that is still on its way may hold the old settings.
       await client.cancelQueries({ queryKey: settingsQuery.queryKey });
       client.setQueryData(settingsQuery.queryKey, saved);
 
@@ -16,7 +15,6 @@ export function useSaveSettings() {
       void client.invalidateQueries({ queryKey: scenesKey });
     },
     onError: (error) => {
-      // A chosen model is gone, for example deleted in another tab.
       const gone = fieldErrors(error, ["llmModelId", "reserveLlmModelId"]);
       if (Object.keys(gone).length === 0) return;
       void client.invalidateQueries({ queryKey: modelsQuery.queryKey });

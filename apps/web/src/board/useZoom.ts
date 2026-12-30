@@ -7,11 +7,9 @@ import {
   useState,
 } from "react";
 
-/** The largest zoom, unless the picture has more detail to show. */
 const CLICK_SCALE = 2.5;
 const DRAG_PX = 4;
 const KEY_STEP_PX = 80;
-/** One notch of a mouse wheel is 100 px, and changes the size by about a fifth. */
 const WHEEL_SPEED = 0.002;
 
 const KEY_MOVES: Record<string, Point> = {
@@ -32,7 +30,6 @@ interface Zoom extends Point {
 
 const FIT: Zoom = { scale: 1, x: 0, y: 0 };
 
-/** Another picture starts without a zoom. */
 export function useZoom(pictureId: string) {
   const [state, setState] = useState<{ pictureId: string; zoom: Zoom | null } | null>(null);
   const zoom = state?.pictureId === pictureId ? state.zoom : null;
@@ -76,7 +73,6 @@ export function useZoom(pictureId: string) {
       return;
     }
 
-    // The keyboard has no place on the picture, so it zooms to the middle.
     const at = event.detail > 0 ? fromCenter(stage.current, event) : { x: 0, y: 0 };
     setZoom(around(stage.current, at, FIT, maxScale(stage.current)));
   };
@@ -132,7 +128,6 @@ function maxScale(stage: HTMLElement): number {
   return Math.max(CLICK_SCALE, naturalWidth / width);
 }
 
-/** Changes the size so that the given place of the picture stays where it is. */
 function around(stage: HTMLElement, at: Point, from: Zoom, scale: number): Zoom {
   const ratio = scale / from.scale;
   return inside(stage, scale, at.x - (at.x - from.x) * ratio, at.y - (at.y - from.y) * ratio);
@@ -149,7 +144,6 @@ function fitted(stage: HTMLElement) {
   return { naturalWidth, width: naturalWidth * fit, height: naturalHeight * fit };
 }
 
-/** The edge of the picture never comes inside the stage. */
 function inside(stage: HTMLElement, scale: number, x: number, y: number): Zoom {
   const { width, height } = fitted(stage);
   const limit = (value: number, size: number, room: number) => {

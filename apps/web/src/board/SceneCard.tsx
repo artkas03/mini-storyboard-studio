@@ -54,7 +54,6 @@ export function SceneCard({ detail: { scene, shots }, characters }: SceneCardPro
   );
 }
 
-/** The list of models may come later, or not know this one any more. */
 function ReserveNote({ name }: { name: string }) {
   const { data: models } = useQuery(modelsQuery);
   const title = models?.find((model) => model.name === name)?.title ?? name;

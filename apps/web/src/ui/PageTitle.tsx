@@ -9,7 +9,6 @@ interface PageTitleProps {
   tooltip?: string;
 }
 
-/** Takes the focus after a page change, so that keyboard and screen reader follow. */
 export function PageTitle({ children, className, tooltip }: PageTitleProps) {
   const title = useRef<HTMLHeadingElement>(null);
 

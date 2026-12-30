@@ -21,7 +21,6 @@ export function findModel(db: Db, id: string): Model | null {
   return row === undefined ? null : modelSchema.parse(row);
 }
 
-/** Ignores case, like the unique index behind it. */
 export function isModelNameTaken(db: Db, name: string, exceptId = ""): boolean {
   const row = db.prepare("SELECT 1 FROM models WHERE name = ? AND id <> ?").get(name, exceptId);
   return row !== undefined;
@@ -45,7 +44,6 @@ export function getBreakdownModels(db: Db): { main: Model; reserve: Model | null
   const { llmModelId, reserveLlmModelId } = getSettings(db);
 
   const main = findModel(db, llmModelId);
-  // Should not happen: a model cannot be deleted while the settings point to it.
   if (!main) throw new Error(`The selected model ${llmModelId} is not saved`);
 
   return { main, reserve: reserveLlmModelId === null ? null : findModel(db, reserveLlmModelId) };

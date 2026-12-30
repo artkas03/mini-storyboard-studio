@@ -31,7 +31,6 @@ export function BoardBar({ detail, summary, approvals }: BoardBarProps) {
 
   return (
     <>
-      {/* One row on wide screens: a long title gives way, so the buttons never move the board. */}
       <div {...keepFocus} className={cn(HEADER_ROW, "tablet:flex-nowrap")}>
         <PageTitle className="min-w-0 truncate text-xl leading-7" tooltip={scene.title}>
           {scene.title}

@@ -139,7 +139,6 @@ it("deletes a model, but never offers it for the saved one", async () => {
 
   expect(await screen.findByText("Модель Gemini Pro видалено")).toBeTruthy();
   expect(server.count(DELETE)).toBe(1);
-  // It was chosen, but not saved.
   await waitFor(() => expect(picker().textContent).toContain("Gemini Flash"));
   openList();
   expect(await screen.findAllByRole("menuitemradio")).toHaveLength(1);

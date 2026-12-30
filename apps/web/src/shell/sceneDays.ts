@@ -5,11 +5,9 @@ export interface SceneDay {
   start: number;
   label: string;
   scenes: SceneListItem[];
-  /** False while older scenes of the day may still be on the server. */
   isComplete: boolean;
 }
 
-/** `scenes` are newest first. */
 export function groupByDay(
   scenes: readonly SceneListItem[],
   today: number,

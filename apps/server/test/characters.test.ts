@@ -365,7 +365,6 @@ describe("a new look", () => {
     for (const take of [approved.takes[1], shotOf("b", 4).takes[0]]) {
       expect(take!.prompt).toContain(NEW_LOOK);
     }
-    // One event per shot, although a waiting take and an old version are two reasons.
     expect(eventTypes().filter((type) => type === "shot.updated")).toHaveLength(5);
   });
 
@@ -435,7 +434,6 @@ describe("removing an approval", () => {
 
     await withdraw(id);
 
-    // The second take was already generating when the look changed.
     const shot = shotOf("a", 1);
     expect(shot.version).toBe(2);
     expect(shot.takes.map((take) => take.shotVersion)).toEqual([1, 1, 2]);

@@ -64,6 +64,5 @@ it.each<[string, string[], ShotView, Character[]]>([
   ["the changed character is not in the shot", [], shot([take("a")], { characters: [] }), changed],
 ])("a removed approval when %s outdates %j", (_case, ids, view, characters) => {
   expect(takesLostWithApproval(view, characters).map(({ id }) => id)).toEqual(ids);
-  // The edit itself changes nothing that a picture shows.
   expect(editEffect(view, { duration: 4 })).toBe("keeps_takes");
 });

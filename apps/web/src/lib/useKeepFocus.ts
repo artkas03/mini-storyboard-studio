@@ -1,9 +1,6 @@
 import { type FocusEvent, useLayoutEffect, useRef } from "react";
 
-/**
- * A pressed button often disappears with the state it changed. Without this the focus
- * falls back to the page, and a keyboard user has to start from the top again.
- */
+/** A pressed button often disappears, and then the focus would fall back to the page. */
 export function useKeepFocus<T extends HTMLElement>(findNext: (group: T) => HTMLElement | null) {
   const ref = useRef<T>(null);
   const hadFocus = useRef(false);

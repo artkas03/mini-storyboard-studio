@@ -14,7 +14,6 @@ type Scene = Pick<CheckContext, "sourceText" | "characters">;
 /** Shorter lines, such as "No.", may stand in an action by chance. */
 const MIN_WORDS_TO_RECOGNISE = 3;
 
-/** Empty lines stay: they separate speech from action. */
 export function numberLines({ sourceText, characters }: Scene): string {
   let number = 0;
   return unwrapLines(sourceText, characters)
@@ -49,15 +48,10 @@ interface MissingLines {
   words: number;
 }
 
-/**
- * Finds parts of the scene that no shot claims to cover. The dialogue check knows only
- * the speech of listed characters; this one finds lost action and other people's words.
- */
 export function findMissingLines(
   { sourceText, characters }: Scene,
   drafts: readonly Pick<ShotDraft, "action" | "line">[],
   sources: readonly (readonly number[])[],
-  /** Speech whose loss the dialogue check reports itself. */
   checkedSpeech: string,
 ): MissingLines {
   const lines = unwrapLines(sourceText, characters).filter(Boolean);
@@ -97,7 +91,6 @@ function toKeys(text: string): string[] {
   return splitWords(text).map(({ key }) => key);
 }
 
-/** Only the spoken words of "MAYA (quietly): Yes." or "MAYA — Yes." */
 function withoutCue(line: string): string {
   return line.replace(/\([^)]*\)/g, " ").replace(/^[^:—]{1,40}(?::|\s—\s)/, "");
 }

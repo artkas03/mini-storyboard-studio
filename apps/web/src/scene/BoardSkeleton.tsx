@@ -5,10 +5,6 @@ import { StripSkeleton } from "../board/Strip.tsx";
 import { cn } from "../lib/cn.ts";
 import { Wires } from "../ui/Wires.tsx";
 
-/**
- * As many as the sample scene has, so a usual page has its scrollbar from the start.
- * The first card is the scene.
- */
 const CARDS = Array.from({ length: 13 }, (_, index) => index);
 
 export function BoardSkeleton({ children }: { children?: ReactNode }) {

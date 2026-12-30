@@ -38,10 +38,6 @@ export interface RetryOptions {
   retryDelayMs?: number;
 }
 
-/**
- * For results that took long to get. Repeats the write while the database is unavailable;
- * throws any other error at once, because it would only repeat itself, and throws when aborted.
- */
 export async function writeWhenAvailable<T>(
   db: Db,
   write: () => T,
@@ -61,7 +57,6 @@ export async function writeWhenAvailable<T>(
   }
 }
 
-/** Locked by another program, disk full or a disk error: the same write may work later. */
 export function isUnavailable(error: unknown): boolean {
   return (
     error instanceof Database.SqliteError && /^SQLITE_(BUSY|LOCKED|FULL|IOERR)/.test(error.code)

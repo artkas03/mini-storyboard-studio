@@ -44,7 +44,6 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-/** Everything that gives the page its places, so that a ready scene moves nothing. */
 const frame = () =>
   ["header", ".ruler", ".board-grid", ".board-grid > .node", ".board + *"].map((selector) => {
     const element = document.querySelector(`main ${selector}`);
@@ -138,7 +137,6 @@ it("counts a retried breakdown from its own start, in every tab", async () => {
   expect(await screen.findByText("0:05")).toBeTruthy();
   cleanup();
 
-  // Split before the server stored the start.
   open("/scenes/scene-1", { [SCENE]: [() => startedAt(null)] });
   expect(await screen.findByText("10:05")).toBeTruthy();
 });

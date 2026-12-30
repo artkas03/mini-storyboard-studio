@@ -6,11 +6,9 @@ interface FormDialogProps {
   title: string;
   className?: string;
   hasUnsavedText: boolean;
-  /** Why the last try to save has failed; each new one moves the focus to its field. */
   failure: object | null;
   onClose: () => void;
   getNextFocus?: () => HTMLElement | null;
-  /** `cancel` closes by the same rule as Escape, the cross and a press outside. */
   children: (cancel: () => void) => ReactNode;
 }
 

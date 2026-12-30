@@ -10,12 +10,10 @@ interface DeleteSceneDialogProps {
   scene: SceneListItem | null;
   onClose: () => void;
   onArchive: (scene: SceneListItem) => void;
-  /** Called before the row disappears. */
   onDelete: (scene: SceneListItem) => void;
   getNextFocus: () => HTMLElement | null;
 }
 
-/** Stays open until the server has answered: a busy database may take seconds. */
 export function DeleteSceneDialog({ scene, onClose, ...props }: DeleteSceneDialogProps) {
   return (
     <Dialog open={scene !== null}>
@@ -60,7 +58,6 @@ function Content({ scene, onClose, onArchive, onDelete, getNextFocus }: ContentP
           {TEXTS.scenes.archive}
         </Button>
       )}
-      {/* Not `disabled`: it would lose the focus. */}
       <Button
         aria-busy={isBusy}
         aria-disabled={isBusy}

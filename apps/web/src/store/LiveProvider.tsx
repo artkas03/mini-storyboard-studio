@@ -3,7 +3,6 @@ import { createContext, type ReactNode, useContext, useEffect, useState } from "
 import { applyEvent } from "./events.ts";
 import { LiveUpdates } from "./liveUpdates.ts";
 
-/** A server restart in development takes a moment and is not worth a warning. */
 const WARN_AFTER_MS = 2500;
 
 const ConnectionLost = createContext(false);

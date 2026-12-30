@@ -22,7 +22,6 @@ export function useQueue(): Queue | undefined {
   return useMemo(() => data && pending.reduce(withMove, data), [data, pending]);
 }
 
-/** Moves go to the server one by one, in the order they were made. */
 export function useMoveTake() {
   const client = useQueryClient();
   const reread = () => client.invalidateQueries({ queryKey: queueQuery.queryKey });
@@ -49,7 +48,6 @@ export function useMoveTake() {
 
 export const isWaiting = (item: QueueItem) => item.status === "queued";
 
-/** The same rule as on the server: after a take that no longer waits means first. */
 export function withMove(queue: Queue, { takeId, afterTakeId }: Move): Queue {
   const waiting = queue.items.filter(isWaiting);
   const moved = waiting.find((item) => item.takeId === takeId);

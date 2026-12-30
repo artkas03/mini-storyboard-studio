@@ -69,9 +69,7 @@ function Overlay({ className, ...props }: ComponentProps<typeof DialogPrimitive.
 
 interface DialogContentProps extends ComponentProps<typeof DialogPrimitive.Content> {
   title: string;
-  /** Escape, the cross or a press outside; `preventDefault` keeps the dialog open. */
   onCloseRequest?: (event: { preventDefault: () => void }) => void;
-  /** Null when the focus goes back to the opener. */
   getNextFocus?: () => HTMLElement | null;
 }
 

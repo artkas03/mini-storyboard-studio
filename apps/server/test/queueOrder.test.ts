@@ -16,7 +16,6 @@ beforeEach(async () => {
   vi.spyOn(EventBus.prototype, "publish").mockImplementation((event) => void events.push(event));
   startApp();
 
-  // Takes 1, 2 and 3 are generating, 4 to 7 wait. The two scenes share the queue.
   addScene(db, "a", 5);
   addScene(db, "b", 2);
   await runAll("a");
@@ -55,7 +54,6 @@ const runAll = (sceneId: string) =>
 const post = (takeId: string, payload: object) =>
   app.inject({ method: "POST", url: `/api/takes/${takeId}/move`, payload });
 
-/** Takes are named by the order in which they were made, from 1. */
 const idOf = (n: number) =>
   db.prepare("SELECT id FROM takes WHERE seq = ?").pluck().get(n) as string;
 const move = (n: number, after: number | null) =>

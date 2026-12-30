@@ -41,17 +41,14 @@ export function SettingsPage() {
   );
 }
 
-/** Without settings it is only disabled, so nothing moves when they arrive. */
 function SettingsForm({ settings }: { settings: Settings | undefined }) {
   const save = useSaveSettings();
-  // Only what was typed: the other fields follow the server.
   const [edits, setEdits] = useState<Partial<SettingsDraft>>({});
 
   const draft = settings && { ...toDraft(settings), ...edits };
   const parsed = draft && parseDraft(draft);
   const errors: SettingErrors = { ...fieldErrors(save.error, SETTING_NAMES), ...parsed?.errors };
   const isChanged = !!settings && !!parsed?.settings && !isSame(parsed.settings, settings);
-  // A value that cannot be saved yet was typed too.
   const isUnsaved = parsed?.settings ? isChanged : Object.keys(edits).length > 0;
   const formError = save.error && Object.keys(errors).length === 0 && errorMessage(save.error);
 
@@ -62,7 +59,6 @@ function SettingsForm({ settings }: { settings: Settings | undefined }) {
 
   const models = {
     usedIds: settings ? [settings.llmModelId, settings.reserveLlmModelId] : [],
-    // It may have been chosen in either field, but not saved yet.
     onDeleted: (id: string) =>
       setEdits(({ llmModelId, reserveLlmModelId, ...others }) => ({
         ...others,
@@ -169,7 +165,6 @@ function Row({ name, error, children }: RowProps) {
           {unit}
         </span>
       </div>
-      {/* The place is kept, so that nothing moves while typing. */}
       <p
         className={cn(
           "grid text-[13px] leading-4 *:[grid-area:1/1]",
@@ -177,7 +172,6 @@ function Row({ name, error, children }: RowProps) {
         )}
         id={errorId}
       >
-        {/* Keeps its height behind an error, and is not read then. */}
         {hint && <span className={cn("text-muted-foreground", error && "invisible")}>{hint}</span>}
         {error && <span className="text-destructive-text">{error}</span>}
       </p>

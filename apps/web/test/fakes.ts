@@ -136,7 +136,6 @@ export class FakeEventSource extends EventTarget {
     this.dispatchEvent(new MessageEvent(type, { data: JSON.stringify(data) }));
   }
 
-  /** `isFinal` is what a browser reports when it will not reconnect by itself. */
   fail(isFinal: boolean): void {
     this.readyState = isFinal ? 2 : 0;
     this.onerror?.();
@@ -165,7 +164,6 @@ export class FakeIntersectionObserver {
 
   constructor(private readonly onChange: (entries: object[]) => void) {}
 
-  /** The first report comes a moment later. */
   observe(): void {
     FakeIntersectionObserver.active.add(this);
     setTimeout(() => {

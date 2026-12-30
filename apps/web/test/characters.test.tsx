@@ -108,7 +108,6 @@ it("shows a taken name at its field and keeps the text", async () => {
   await open("/new", { [CREATE]: [() => apiError(409, message, { name: message })] });
   press("Створити персонажа");
   fill({ ...WAITER, name: "maya" });
-  // The name has the focus from the start.
   screen.getByRole("button", { name: "Зберегти" }).focus();
   press("Зберегти");
 

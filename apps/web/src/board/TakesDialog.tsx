@@ -20,7 +20,6 @@ interface TakesDialogProps {
 
 export function TakesDialog({ shot, shown, onPick, onApprove }: TakesDialogProps) {
   const { takes } = shot;
-  // Any take can be read about here, but only a finished one can be shown on the card.
   const [readId, setReadId] = useState<string | null>(null);
   const read = takes.find(({ id }) => id === readId) ?? shown ?? takes.at(-1);
   const width = Math.max(520, takes.length * 232 + 56);

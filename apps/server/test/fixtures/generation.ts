@@ -56,7 +56,6 @@ export function heldGenerator() {
   };
 }
 
-/** Accepts every image and keeps nothing, so a test cannot reach the network or the disk. */
 export const noImages: ImageStore = {
   save: async () => {},
   read: async () => null,

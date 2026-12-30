@@ -9,7 +9,6 @@ import { SceneList } from "./SceneList.tsx";
 
 interface SidebarProps {
   isRail: boolean;
-  /** Absent in the drawer, which is closed instead of collapsed. */
   onToggleRail?: () => void;
   onNavigate?: () => void;
 }
@@ -53,7 +52,6 @@ export function Sidebar({ isRail, onToggleRail, onNavigate }: SidebarProps) {
             route.page === "scene" && "bg-accent",
           )}
           onClick={() => {
-            // This button is not there in the wide sidebar.
             toggle.current?.focus();
             onToggleRail?.();
           }}

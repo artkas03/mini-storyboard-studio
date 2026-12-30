@@ -60,10 +60,6 @@ export const pictureUrl = (take: Take): string | null =>
 /** Tiles of 32px with gaps of 4px in the narrowest card (405px, see index.css). */
 const TILES_IN_CARD = 5;
 
-/**
- * What fits in one line on the card: the approved and the shown take, then the newest ones, in
- * the order of their numbers. The last tile is left for the number of hidden takes.
- */
 export function takesInCard(shot: ShotView, shownId: string | undefined): Take[] {
   const takes = doneTakes(shot);
   if (takes.length <= TILES_IN_CARD) return takes;
@@ -89,18 +85,13 @@ export const pickTake = (shot: ShotView, takeId: string): PickedTake => ({
   version: shot.version,
 });
 
-/**
- * A new take takes the place of the picked one, unless the shot is already approved: then
- * the picture does not change by itself. A pick never outlives a change of the approval,
- * see `followApprovals`.
- */
+/** A new take replaces the picked one, unless the shot is approved: then the picture stays. */
 export function shownTake(shot: ShotView, picked: PickedTake | null): Take | undefined {
   const done = doneTakes(shot);
   const newest = done.at(-1);
 
   const pickIsCurrent = picked && (picked.newestId === newest?.id || shot.approvedTakeId !== null);
   const chosen = pickIsCurrent ? done.find((take) => take.id === picked.takeId) : undefined;
-  // The shot changed since the pick and outdated it, but not every take.
   if (chosen && picked?.version !== shot.version && isStale(chosen, shot) && hasCurrentImage(shot)) {
     return done.findLast((take) => !isStale(take, shot));
   }
@@ -115,15 +106,12 @@ const REMARKS: readonly ValidationIssue["code"][] = [
   "wrong_speaker",
 ];
 
-/** Differences from the scene text. Unlike broken limits, Anya may accept them. */
 export const isRemark = (issue: ValidationIssue) => REMARKS.includes(issue.code);
 
 export const canApprove = (take: Take, shot: ShotView) =>
   take.id !== shot.approvedTakeId && takeRefusal(shot, take.id) === null;
 
-/** Without the approval no good take remains: all show an old look. */
 export function losesPicture(shot: ShotView, characters: readonly Character[]): boolean {
-  // Nothing is known about the looks until the list is read.
   if (characters.length === 0) return false;
 
   const lost = takesLostWithApproval(shot, characters);

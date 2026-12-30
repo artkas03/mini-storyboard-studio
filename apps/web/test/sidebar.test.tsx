@@ -273,7 +273,6 @@ describe("archive", () => {
     await choose("a", "Архівувати");
     await shows("Scene b", "Scene c");
     await choose("b", "Архівувати");
-    // The menu closes first.
     await shows("Scene c");
 
     const undo = (title: string) => {

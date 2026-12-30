@@ -123,7 +123,6 @@ export function startTake(db: Db, id: string): void {
   ).run(now(), id);
 }
 
-/** Returns false when the take no longer waits for a result, for example it was deleted. */
 export function completeTake(db: Db, id: string, imageUrl: string): boolean {
   const { changes } = db
     .prepare(
@@ -135,7 +134,6 @@ export function completeTake(db: Db, id: string, imageUrl: string): boolean {
   return changes === 1;
 }
 
-/** Also ends a take that could not be started. Returns false when the take is gone or ended. */
 export function failTake(db: Db, id: string, code: TakeErrorCode, message: string): boolean {
   const { changes } = db
     .prepare(
@@ -147,7 +145,6 @@ export function failTake(db: Db, id: string, code: TakeErrorCode, message: strin
   return changes === 1;
 }
 
-/** Returns the ids of the shots that were edited after their interrupted take had started. */
 export function requeueInterruptedTakes(db: Db): string[] {
   const outdatedShotIds = db
     .prepare(

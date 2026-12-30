@@ -37,7 +37,6 @@ function decodeSegment(segment: string): string {
 type AskToLeave = (go: () => void) => void;
 let askToLeave: AskToLeave | null = null;
 
-/** Until it is undone, `ask` decides about leaving the page and calls `go` to leave. */
 export function blockLeaving(ask: AskToLeave): () => void {
   askToLeave = ask;
   return () => {

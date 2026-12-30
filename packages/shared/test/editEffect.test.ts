@@ -2,7 +2,6 @@ import { expect, it } from "vitest";
 import { type EditEffect, editEffect, type UpdateShot } from "../src/index.ts";
 
 const line = { speaker: "maya", text: "Wait" };
-/** The breakdown stores texts untrimmed. */
 const shot = { action: " Maya waits ", line, duration: 3, characters: ["maya", "claire"] };
 
 it.each<[string, EditEffect, UpdateShot]>([

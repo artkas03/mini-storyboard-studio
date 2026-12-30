@@ -48,7 +48,6 @@ function shot(takes: Take[], change: Partial<ShotView> = {}): ShotView {
 const good = take("good", "done");
 const issues: ShotView["issues"] = [{ code: "text_changed", message: "Репліку змінено." }];
 
-/** The last column: can the same take be approved by hand. */
 it.each<[string, ApprovalSkipReason | null, ShotView, boolean]>([
   ["has a good take", null, shot([good]), true],
   ["has a newer good take", null, shot([good, take("b", "done")]), true],

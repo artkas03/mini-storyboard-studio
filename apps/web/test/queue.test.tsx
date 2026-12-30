@@ -242,7 +242,6 @@ it("keeps the shown order after two quick moves, whatever comes first", async ()
   await waitFor(() => expect(server.bodies(MOVE_D)).toEqual([{ afterTakeId: "c" }]));
   expect(order()).toBe("cdb");
 
-  // An event about the first move, late.
   send(queue("acbd"));
   expect(order()).toBe("cdb");
   second.resolve(json(queue("acdb")));

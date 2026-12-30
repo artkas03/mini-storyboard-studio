@@ -8,7 +8,6 @@ export function useMeasured(dimension: "offsetWidth" | "offsetHeight") {
       if (!element) return;
 
       const measure = () => setSize(element[dimension]);
-      // At once, before the first paint; the observer is late by a frame.
       measure();
       const observer = new ResizeObserver(measure);
       observer.observe(element);

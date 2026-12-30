@@ -43,7 +43,6 @@ function report({ approved, skipped }: ApproveAllResult, onUndo: () => void): vo
       skipped.length === 0
         ? approvedAll(approved.length)
         : approvedSome(approved.length, approved.length + skipped.length),
-    // Two batches are two pieces of news, each with its own undo.
     about: approved.map(({ takeId }) => takeId).join(),
     action: { label, run: onUndo },
   });

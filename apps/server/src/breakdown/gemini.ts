@@ -41,7 +41,6 @@ export function createGeminiClient(apiKey: string | null): LlmClient {
               // Not httpOptions.timeout: that one limits each attempt, and a timeout is retried.
               abortSignal: deadline,
               httpOptions: {
-                // Only short overloads are retried. Everything else is shown to the user at once.
                 retryOptions: { attempts: 3, initialDelay: 2, httpStatusCodes: [503] },
               },
             },
@@ -128,7 +127,6 @@ const quotaErrorSchema = z.object({
   }),
 });
 
-/** Names of the limits that were reached, such as "GenerateRequestsPerDayPerProjectPerModel-FreeTier". */
 function readQuotaIds({ message }: ApiError): string[] {
   try {
     const { error } = quotaErrorSchema.parse(JSON.parse(message));

@@ -7,12 +7,8 @@ import { listWaitingShotIds, refreshQueuedTake } from "../repositories/takes.ts"
 import { readShot } from "../shots/views.ts";
 
 /**
- * Brings a saved change of a character to the shots that exist; call it in the same
- * transaction. Returns the ids of the changed shots.
- *
- * A new outfit is only a default, so stored shots keep theirs. A new name does not change
- * what a picture shows. A new look outdates pictures, except in approved shots: an approval
- * that is taken away cannot be given back to the same picture.
+ * Stored shots keep their outfits: a new one is only a default. Approved shots keep their pictures
+ * after a new look: an approval that is taken away cannot be given back to the same picture.
  */
 export function applyToShots(db: Db, before: Character, after: Character): string[] {
   const isNewLook = after.look !== before.look;

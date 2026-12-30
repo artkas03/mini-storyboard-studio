@@ -13,7 +13,6 @@ export class EventBus {
     return () => this.listeners.delete(listener);
   }
 
-  /** Never throws: one broken listener must not affect the others or the sender. */
   publish(event: ServerEvent): void {
     for (const listener of this.listeners) {
       try {

@@ -4,7 +4,6 @@ import { announce } from "../lib/announce.tsx";
 import { TEXTS } from "../texts.ts";
 import { type ShotStatus, shotStatus } from "./shotState.ts";
 
-/** Queue moves are too frequent to be read aloud. */
 const SPOKEN: readonly ShotStatus[] = ["ready", "error", "fix", "approved"];
 
 export function useAnnouncements(shots: readonly ShotView[]): void {

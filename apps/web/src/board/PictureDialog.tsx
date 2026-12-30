@@ -14,7 +14,6 @@ interface PictureDialogProps {
   shot: ShotView;
   shown: Take;
   onPick: (take: Take) => void;
-  /** Left out where an approval would be lost at once. */
   onApprove?: (take: Take) => void;
 }
 
@@ -39,7 +38,6 @@ export function PictureDialog({ shot, shown, onPick, onApprove }: PictureDialogP
 
   return (
     <DialogContent
-      // Our pictures are 360x640: a larger window only makes them blurry.
       className="flex h-[calc(100vh-80px)] max-h-[1360px] max-w-[1888px] flex-col self-center"
       onKeyDown={onKeyDown}
       title={TEXTS.shot.title(shot.n)}

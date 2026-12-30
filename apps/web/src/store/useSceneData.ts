@@ -41,7 +41,6 @@ export function useSceneDetail(sceneId: string) {
   return { ...query, data };
 }
 
-/** `scope` keeps the order of actions on one shot, such as approving and changing one's mind. */
 export function useShotAction(sceneId: string, scope: string) {
   const client = useQueryClient();
 
@@ -50,19 +49,16 @@ export function useShotAction(sceneId: string, scope: string) {
     scope: { id: scope },
     mutationFn: (action: ShotAction) => perform(client, sceneId, action),
     onError: (error, { type }) => {
-      // The other actions belong to a card, which shows the error itself.
       if (type === "generateAll") showToast({ kind: "error", text: errorMessage(error) });
       return reread(client, sceneId);
     },
   });
 
-  // The last action in the scope, also when another button has started it.
   const filters = { mutationKey: actionKey(sceneId), predicate: isInScope(scope) };
   const error = useMutationState({ filters, select: ({ state }) => state.error }).at(-1) ?? null;
 
   return {
     error,
-    /** A second click may come before the first one is drawn. */
     mutate: (action: ShotAction) => {
       if (!isUnderway(client, sceneId, scope, action)) mutation.mutate(action);
     },

@@ -144,7 +144,6 @@ describe("leaving with unsaved changes", () => {
     expect(window.location.pathname).toBe("/new");
   });
 
-  // The second one cannot be saved, but was typed too.
   it.each(["3", "abc"])("asks after typing %s, and stays or leaves", async (value) => {
     await open();
     type(RATE, value);
