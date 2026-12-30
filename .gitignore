@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Secrets: only .env.example belongs in the repository
+.env
+.env.*
+!.env.example
+
+# Local database
+/data/
+
+*.log
+.claude/settings.local.json
+CLAUDE.local.md
