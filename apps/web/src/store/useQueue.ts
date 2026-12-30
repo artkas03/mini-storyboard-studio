@@ -12,7 +12,6 @@ interface Move extends MoveTake {
 
 const MOVE_KEY = ["moveTake"];
 
-/** The queue as the server knows it, plus the moves still on their way. */
 export function useQueue(): Queue | undefined {
   const { data } = useQuery(queueQuery);
   const pending = useMutationState<Move>({

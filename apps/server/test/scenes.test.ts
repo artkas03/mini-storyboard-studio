@@ -275,7 +275,6 @@ describe("deleting a scene", () => {
     expect(events.every((e) => e.type !== "shot.updated" || e.data.sceneId === "later")).toBe(true);
   });
 
-  /** The model answers only when told to, even after the request is cancelled. */
   async function startBreakdown() {
     let answer: (text: string) => void = () => {};
     let signal: AbortSignal | undefined;

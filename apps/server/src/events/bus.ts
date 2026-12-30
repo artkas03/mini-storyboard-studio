@@ -8,7 +8,6 @@ export class EventBus {
 
   constructor(private readonly log: Pick<FastifyBaseLogger, "error">) {}
 
-  /** Returns a function that ends the subscription. */
   subscribe(listener: Listener): () => void {
     this.listeners.add(listener);
     return () => this.listeners.delete(listener);

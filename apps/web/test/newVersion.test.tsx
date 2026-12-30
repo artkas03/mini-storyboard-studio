@@ -82,7 +82,6 @@ it("opens the text of the scene from its card and splits it as a new scene", asy
   press("Розбити на шоти");
   await waitFor(() => expect(address()).toBe("/scenes/scene-9"));
   expect(screen.queryByRole("alertdialog")).toBeNull();
-  // The old scene was only read.
   const writes = server.calls.filter(({ route }) => !route.startsWith("GET "));
   expect(writes.map(({ route }) => route)).toEqual([CREATE]);
   expect(server.bodies(CREATE)).toEqual([{ sourceText: `${TEXT}\nClaire enters.` }]);

@@ -3,7 +3,6 @@ import { firstIssues } from "../lib/issues.ts";
 import { parseNumber } from "../lib/number.ts";
 
 export type SettingName = keyof Settings;
-/** As it was typed. */
 export type SettingsDraft = Record<Exclude<SettingName, "reserveLlmModelId">, string> &
   Pick<Settings, "reserveLlmModelId">;
 export type SettingErrors = Partial<Record<SettingName, string>>;
@@ -39,7 +38,6 @@ export function toDraft(settings: Settings): SettingsDraft {
   };
 }
 
-/** Checks with the rules that the server uses. */
 export function parseDraft(draft: SettingsDraft) {
   const { success, data, error } = settingsSchema.safeParse({
     minShotDurationSec: parseNumber(draft.minShotDurationSec),

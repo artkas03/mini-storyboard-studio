@@ -13,7 +13,6 @@ import { type RowAction, SceneRow } from "./SceneRow.tsx";
 import { groupByDay, type SceneDay } from "./sceneDays.ts";
 import { useRowMotion } from "./useRowMotion.ts";
 
-/** Loads the next page a little before its place comes into view. */
 const LOAD_AHEAD = "0px 0px 200px";
 const NO_SCENES: readonly SceneListItem[] = [];
 
@@ -21,7 +20,6 @@ interface SceneListProps {
   onNavigate: (() => void) | undefined;
 }
 
-/** The scenes by day, and the archive in the same place. */
 export function SceneList({ onNavigate }: SceneListProps) {
   const [isArchive, setArchive] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -55,7 +53,6 @@ export function SceneList({ onNavigate }: SceneListProps) {
 
 interface DaysProps extends SceneListProps {
   isArchive: boolean;
-  /** Takes the focus when the last row is gone. */
   getFallback: () => HTMLElement | null;
 }
 
@@ -232,7 +229,6 @@ function Days({ isArchive, getFallback, onNavigate }: DaysProps) {
   );
 }
 
-/** Only the title gets shorter, so that what has happened to the scene is always seen. */
 function ArchivedText({ title }: { title: string }) {
   return (
     <span className="flex whitespace-pre">

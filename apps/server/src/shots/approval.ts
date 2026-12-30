@@ -14,7 +14,6 @@ import { removeApproval, saveApproval, saveShotEdit } from "../repositories/shot
 import { setTakeVersion } from "../repositories/takes.ts";
 import { readShot, readShotView, readShotViews } from "./views.ts";
 
-/** Returns null when the take is approved. */
 export function approveTake(
   db: Db,
   shotId: string,
@@ -29,7 +28,6 @@ export function approveTake(
   return refusal;
 }
 
-/** Approves what it can and tells why the rest was left out. */
 export function approveAll(
   db: Db,
   sceneId: string,
@@ -57,10 +55,7 @@ export function approveAll(
   return result;
 }
 
-/**
- * Removes only the given approvals: a shot where another take was approved later keeps it.
- * Returns the ids of the shots that lost their approval.
- */
+/** Removes only the given approvals: a shot where another take was approved later keeps it. */
 export function undoApprovals(db: Db, sceneId: string, pairs: readonly ApprovalPair[]): string[] {
   return db.transaction(() =>
     pairs
@@ -74,7 +69,6 @@ export function undoApprovals(db: Db, sceneId: string, pairs: readonly ApprovalP
   )();
 }
 
-/** Returns false when there was no approval to remove. */
 export function withdrawApproval(db: Db, shotId: string): boolean {
   return db.transaction(() => {
     const view = readShotView(db, shotId);

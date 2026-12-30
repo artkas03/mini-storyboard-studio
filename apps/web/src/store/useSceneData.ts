@@ -26,7 +26,6 @@ import { type ShotAction, withPending } from "./shotActions.ts";
 
 const actionKey = (sceneId: string) => ["shotAction", sceneId];
 
-/** The scene as the server knows it, plus the actions still on their way. */
 export function useSceneDetail(sceneId: string) {
   const query = useQuery(sceneQuery(sceneId));
   const pending = useMutationState<ShotAction>({
@@ -77,7 +76,6 @@ export function useShotAction(sceneId: string, scope: string) {
 
 const isInScope = (scope: string) => (mutation: Mutation) => mutation.options.scope?.id === scope;
 
-/** Whether this very action is the last one still on its way. */
 function isUnderway(client: QueryClient, sceneId: string, scope: string, action: ShotAction) {
   const pending = client.getMutationCache().findAll({
     mutationKey: actionKey(sceneId),

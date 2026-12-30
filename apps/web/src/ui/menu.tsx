@@ -18,7 +18,6 @@ export function MenuContent(props: ComponentProps<typeof MenuPrimitive.Content>)
   );
 }
 
-/** Names the items below it. */
 export function MenuLabel(props: ComponentProps<typeof MenuPrimitive.Label>) {
   return (
     <MenuPrimitive.Label className="px-2 pt-3 pb-1 text-xs font-semibold" {...props} />

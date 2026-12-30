@@ -1,6 +1,5 @@
 import type { ZodError } from "zod";
 
-/** The first message about each of the fields. */
 export function firstIssues<Name extends string>(
   error: ZodError,
   names: readonly Name[],

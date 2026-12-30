@@ -12,9 +12,7 @@ const FIELDS = ["title", "name"] as const;
 type Draft = Record<(typeof FIELDS)[number], string>;
 
 interface ModelDialogProps {
-  /** Null for a new one. */
   model: Model | null;
-  /** The settings use this model now. */
   isInUse: boolean;
   onSaved: (model: Model) => void;
   onClose: () => void;

@@ -44,7 +44,6 @@ const FAILURE_TITLE: Partial<Record<BreakdownErrorCode, string>> = {
   blocked: "Gemini відмовився обробляти сцену",
 };
 
-/** Interface texts of the web app. Messages about scenes and shots come from the server. */
 export const TEXTS = {
   appName: "Mini Storyboard Studio",
   close: "Закрити",

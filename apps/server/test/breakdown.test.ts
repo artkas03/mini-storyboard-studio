@@ -42,7 +42,6 @@ afterEach(async () => {
   db.close();
 });
 
-/** Answers with the given replies in turn and records what it was asked. */
 function fakeLlm(...replies: (string | Error)[]) {
   const requests: LlmRequest[] = [];
   const client: LlmClient = {
@@ -356,7 +355,6 @@ describe("correction loop", () => {
     );
     expect(llm.requests[1]!.messages.at(-1)!.text).toContain('is spoken by "Мар\'яна Коваль"');
     for (const { system, messages } of llm.requests) {
-      // The model gets names only.
       expect(JSON.stringify([system, messages])).not.toContain(id);
     }
     expect(codes(detail).flat()).toEqual([]);

@@ -322,7 +322,6 @@ it("asks for the missing line, keeps the better answer and never stores the numb
 
 interface Recorded {
   name: string;
-  /** Null for the seed characters. */
   characters: Character[] | null;
   text: string;
   shots: AnswerShot[];

@@ -39,7 +39,6 @@ async function freePort(): Promise<number> {
   return free;
 }
 
-/** Answers only when told to, so a breakdown stays in progress for as long as a test needs. */
 function heldLlm() {
   let answer: (text: string) => void = () => {};
   const reply = new Promise<string>((resolve) => {

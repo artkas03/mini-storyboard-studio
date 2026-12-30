@@ -135,7 +135,6 @@ export interface ScenePage {
   limit: number;
 }
 
-/** Newest first. The id orders scenes created at the same time. */
 export function listScenes(db: Db, { archived, after, limit }: ScenePage): Scene[] {
   const rows = db
     .prepare(
@@ -156,7 +155,6 @@ export function countArchivedScenes(db: Db): number {
     .get() as number;
 }
 
-/** Returns false when nothing changed. */
 export function setArchived(db: Db, id: string, archived: boolean): boolean {
   const { changes } = db
     .prepare("UPDATE scenes SET archived_at = ? WHERE id = ? AND (archived_at IS NOT NULL) <> ?")
@@ -165,7 +163,7 @@ export function setArchived(db: Db, id: string, archived: boolean): boolean {
   return changes === 1;
 }
 
-/** Its shots and takes go with it. Returns false when there is no such scene. */
+/** Its shots and takes go with it, by ON DELETE CASCADE. */
 export function deleteScene(db: Db, id: string): boolean {
   return db.prepare("DELETE FROM scenes WHERE id = ?").run(id).changes === 1;
 }

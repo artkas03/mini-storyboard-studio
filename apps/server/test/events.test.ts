@@ -50,7 +50,6 @@ async function start(generate: LlmClient["generate"]): Promise<void> {
   });
 }
 
-/** Reads the stream as a browser does: by event name and data, ignoring comments. */
 async function connect() {
   const abort = new AbortController();
   const response = await fetch(`${baseUrl}/events`, { signal: abort.signal });

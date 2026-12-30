@@ -8,7 +8,6 @@ interface DiscardDialogProps {
   onDiscard: () => void;
 }
 
-/** Asks before typed text is lost. */
 export function DiscardDialog({ isOpen, onStay, onDiscard }: DiscardDialogProps) {
   const { title, text, stay, leave } = TEXTS.discard;
 

@@ -69,7 +69,6 @@ export const sceneSchema = z.object({
   /** Made the shots. Null until then, and for scenes split before it was stored. */
   breakdownModel: breakdownModelSchema.nullable(),
   createdAt: z.iso.datetime(),
-  /** Null while active. Archiving only hides the scene from the list. */
   archivedAt: z.iso.datetime().nullable(),
 });
 export type Scene = z.infer<typeof sceneSchema>;

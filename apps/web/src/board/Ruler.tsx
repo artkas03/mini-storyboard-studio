@@ -2,7 +2,6 @@ import { useMeasured } from "../lib/useMeasured.ts";
 import { TEXTS } from "../texts.ts";
 import { percent, rulerTicks } from "./stripScale.ts";
 
-/** Shows that the width of a segment is its duration. */
 export function Ruler({ total }: { total: number }) {
   const { ref, size } = useMeasured("offsetWidth");
 

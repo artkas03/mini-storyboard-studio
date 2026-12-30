@@ -33,12 +33,10 @@ export class BreakdownService {
     private readonly retryDelayMs?: number,
   ) {}
 
-  /** Call once on start: work from the previous process will never finish. */
   recover(): void {
     failInterruptedBreakdowns(this.db, { code: "interrupted", message: INTERRUPTED });
   }
 
-  /** Returns false when the scene is already being split or has shots. */
   start(sceneId: string): boolean {
     if (!startBreakdown(this.db, sceneId)) return false;
 

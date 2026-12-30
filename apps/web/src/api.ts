@@ -34,7 +34,6 @@ import {
 import { type ZodType, z } from "zod";
 import { TEXTS } from "./texts.ts";
 
-/** The server answered with an error; `message` can be shown to the user. */
 export class ApiRequestError extends Error {
   constructor(
     readonly status: number,
@@ -116,12 +115,10 @@ export function fetchModels(signal: AbortSignal): Promise<Model[]> {
   return request(z.array(modelSchema), "/api/models", { signal });
 }
 
-/** Asks Google about the model, so it may take up to 10 seconds. */
 export function createModel(fields: CreateModel): Promise<Model> {
   return request(modelSchema, "/api/models", withBody("POST", fields));
 }
 
-/** Asks Google too when the name is among the fields. */
 export function updateModel(id: string, edit: UpdateModel): Promise<Model> {
   return request(modelSchema, modelUrl(id), withBody("PATCH", edit));
 }
@@ -190,7 +187,6 @@ export function approveAll(sceneId: string, approvals: ApprovalPair[]): Promise<
   return request(approveAllResultSchema, url, withBody("POST", { approvals }));
 }
 
-/** Takes the `approved` of the answer above. */
 export async function undoApprovals(sceneId: string, approvals: ApprovalPair[]): Promise<void> {
   const url = `${sceneUrl(sceneId)}/approvals/undo`;
   await request(undoApprovalsResultSchema, url, withBody("POST", { approvals }));
@@ -227,7 +223,6 @@ export function isNotFound(error: unknown): boolean {
   return error instanceof ApiRequestError && error.status === 404;
 }
 
-/** Whether the same request may succeed later: the network or the server is down. */
 export function isTemporary(error: unknown): boolean {
   if (error instanceof UnexpectedAnswerError) return false;
 

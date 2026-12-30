@@ -19,12 +19,9 @@ export interface ControlProps {
 }
 
 interface ModelFieldProps extends ControlProps {
-  /** Undefined until the settings are read, null for no model. */
   value: string | null | undefined;
-  /** The models in the saved settings cannot be deleted. */
   usedIds: readonly (string | null)[];
   onChange: (id: string) => void;
-  /** Without it a model has to be chosen. */
   onChooseNone?: () => void;
   onDeleted: (id: string) => void;
 }

@@ -12,14 +12,12 @@ import { useZoom } from "./useZoom.ts";
 
 interface PictureDialogProps {
   shot: ShotView;
-  /** The take that the card shows. */
   shown: Take;
   onPick: (take: Take) => void;
   /** Left out where an approval would be lost at once. */
   onApprove?: (take: Take) => void;
 }
 
-/** One take as large as the window allows. Several side by side are in TakesDialog. */
 export function PictureDialog({ shot, shown, onPick, onApprove }: PictureDialogProps) {
   // Its own choice: a new take on the card must not replace the picture that is looked at.
   const [openId, setOpenId] = useState(shown.id);

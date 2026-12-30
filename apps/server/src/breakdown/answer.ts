@@ -25,7 +25,6 @@ const answerShotSchema = z.object({
   timeOfDay: z.string().min(1),
   // A list, not a map: the Gemini docs do not describe maps with arbitrary keys.
   outfits: z.array(z.object({ character: z.string(), outfit: z.string().min(1) })),
-  // Only for the check, not stored.
   source: z.array(z.number()).describe("Numbers of the scene lines that the shot covers"),
 });
 type AnswerShot = z.infer<typeof answerShotSchema>;
@@ -51,7 +50,6 @@ export interface CheckedShot {
   draft: ShotDraft;
   /** Recomputed on every read, so not stored. */
   limitIssues: ValidationIssue[];
-  /** Stored with the shot. */
   textIssues: ValidationIssue[];
 }
 

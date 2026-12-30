@@ -20,7 +20,6 @@ export interface SceneAction {
 
 const actionKey = ["sceneAction"];
 
-/** The list as the server knows it, without the scenes that are just being moved to the other one. */
 export function useSceneList(archived: boolean) {
   const client = useQueryClient();
   const query = useQuery(sceneListQuery(archived));
@@ -84,7 +83,6 @@ export function useDeleteScene() {
   });
 }
 
-/** Closes a deleted scene and takes it out of the lists. */
 export function forgetScene(client: QueryClient, sceneId: string): void {
   client.setQueriesData<SceneList>(
     { queryKey: sceneListKey },

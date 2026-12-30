@@ -7,7 +7,6 @@ import { scrollToShot } from "./scrollToShot.ts";
 import { pictureUrl, shotStatus } from "./shotState.ts";
 import { TakeImage } from "./TakeImage.tsx";
 
-/** The approved frames in order: what the scene looks like so far. */
 export function CutCard({ shots }: { shots: readonly ShotView[] }) {
   const approved = shots.filter((shot) => shot.approvedTakeId).length;
   const isComplete = approved === shots.length;

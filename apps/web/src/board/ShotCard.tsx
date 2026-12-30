@@ -191,7 +191,6 @@ interface ShotBodyProps {
   status: ShotStatus;
   settings: Settings | undefined;
   characters: readonly Character[];
-  /** Why the last action on this shot did not work. */
   actionError: string | null;
   onAction: (action: ShotAction) => void;
   isEditing: boolean;
@@ -199,7 +198,6 @@ interface ShotBodyProps {
   onPick: (shotId: string, picked: PickedTake) => void;
   onEdit: () => void;
   onCloseEdit: () => void;
-  /** Where the focus goes after editing. */
   getEditFocus: () => HTMLElement | null;
 }
 
@@ -210,7 +208,6 @@ function ShotBody(props: ShotBodyProps) {
   const [isEnlarged, setEnlarged] = useState(false);
 
   const shown = shownTake(shot, picked ?? null);
-  // Nothing to compare yet.
   const hasOneTake = doneTakes(shot).length === 1;
   const picture = usePicture(shown ? pictureUrl(shown) : null);
   const nameOf = (id: string) => characters.find((c) => c.id === id)?.name ?? id;

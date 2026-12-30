@@ -3,7 +3,6 @@ import { useSyncExternalStore } from "react";
 let message = "";
 const listeners = new Set<() => void>();
 
-/** Says a phrase to screen readers. */
 export function announce(text: string): void {
   // A repeated phrase is read again only if the text differs.
   message = text === message ? `${text}\u00a0` : text;

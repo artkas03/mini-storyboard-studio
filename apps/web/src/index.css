@@ -2,7 +2,6 @@
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
 
-/* shadcn/ui neutral, dark only. */
 :root {
   color-scheme: dark;
 
@@ -379,7 +378,6 @@
     pointer-events: none;
   }
 
-  /* Both show the icon's place: the status, or the button on hover and focus. */
   .strip-icon {
     position: relative;
     pointer-events: none;
@@ -417,7 +415,6 @@
       opacity: 1 !important;
     }
   }
-  /* The colour and the name still tell the status. */
   @container (max-width: 34px) {
     .strip-icon {
       display: none;
@@ -528,7 +525,6 @@
   }
 }
 
-/* Motion: opacity and transform only. */
 @layer components {
   .fade-in {
     animation: fade-in 200ms var(--ease) both;

@@ -7,9 +7,7 @@ import { findModel, insertModel, isModelNameTaken, saveModel } from "../reposito
 
 export type NameRefusal =
   | { status: "name_taken" }
-  /** The provider does not know the name, or the model cannot do the work. */
   | { status: "unusable"; error: LlmError }
-  /** Nothing is known about the name, so the user may try again. */
   | { status: "not_checked"; error: LlmError };
 
 type Saved = { status: "saved"; model: Model };
@@ -68,7 +66,6 @@ export async function updateModel(
   return { status: "saved", model };
 }
 
-/** Returns null when the provider knows the model and it can do the work. */
 async function askProvider(
   checkModel: CheckModel,
   name: string,

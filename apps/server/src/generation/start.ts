@@ -11,7 +11,6 @@ import { insertTake } from "../repositories/takes.ts";
 import { readShotView, readShotViews } from "../shots/views.ts";
 import { buildImagePrompt } from "./prompt.ts";
 
-/** Returns null when a take is queued. */
 export function queueShot(db: Db, shotId: string): StartRefusal | "not_found" | null {
   const shot = readShotView(db, shotId);
   if (!shot) return "not_found";
@@ -23,7 +22,6 @@ export function queueShot(db: Db, shotId: string): StartRefusal | "not_found" | 
   return null;
 }
 
-/** Returns the ids of the shots that got a new take. */
 export function queueScene(db: Db, sceneId: string): string[] {
   const shots = readShotViews(db, sceneId).filter(isIncludedInRunAll);
 

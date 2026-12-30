@@ -29,7 +29,6 @@ export const queueName = ({ shotN, sceneTitle }: QueueItem) =>
 const nameOf = ({ data }: Draggable) => String(data.name);
 const placeOf = ({ data }: Draggable) => Number(data.place);
 
-/** An arrow key moves by one row. */
 export const QUEUE_SENSORS = [
   PointerSensor,
   KeyboardSensor.configure({ offset: { x: 0, y: ROW_PITCH_PX } }),

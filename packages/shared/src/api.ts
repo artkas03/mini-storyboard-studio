@@ -32,7 +32,6 @@ export const createSceneSchema = z.strictObject(
 );
 export type CreateScene = z.infer<typeof createSceneSchema>;
 
-/** `issues` joins stored breakdown issues with limits checked against current settings. */
 export const shotViewSchema = shotSchema
   .omit({ breakdownIssues: true })
   .extend({
@@ -54,7 +53,6 @@ export const sceneProgressSchema = z.object({
 });
 export type SceneProgress = z.infer<typeof sceneProgressSchema>;
 
-/** The list leaves out the scene text: it is long and only an open scene needs it. */
 export const sceneListItemSchema = sceneSchema
   .omit({ sourceText: true })
   .extend({ progress: sceneProgressSchema });
@@ -63,9 +61,7 @@ export type SceneListItem = z.infer<typeof sceneListItemSchema>;
 /** Newest first: by `createdAt`, then by `id`, both descending. */
 export const sceneListSchema = z.object({
   scenes: z.array(sceneListItemSchema),
-  /** Goes into the next request as it is; null on the last page. */
   nextCursor: z.string().nullable(),
-  /** All archived scenes, whichever list was asked for. */
   archivedCount: z.int().nonnegative(),
 });
 export type SceneList = z.infer<typeof sceneListSchema>;
@@ -76,7 +72,6 @@ export const updateSceneSchema = z.strictObject(
 );
 export type UpdateScene = z.infer<typeof updateSceneSchema>;
 
-/** Fields left out stay as they are. Limits are checked by the rules in ./validation. */
 export const updateShotSchema = z
   .strictObject(
     {
@@ -134,7 +129,6 @@ function isSameList(a: readonly string[], b: readonly string[]): boolean {
 
 type Outfits = Pick<Shot, "outfits">;
 
-/** The line of the image prompt about one person. */
 export function describePerson(
   id: string,
   shot: Outfits,
@@ -186,14 +180,12 @@ const characterFields = {
     "Ім’я починається з літери й може містити літери, цифри, пробіли, крапки, дефіси та апострофи",
   ),
   look: characterText("Опишіть зовнішність", 300),
-  /** The default: a shot that already has the character keeps its own outfit. */
   outfit: characterText("Опишіть одяг", 300),
 };
 
 export const createCharacterSchema = z.strictObject(characterFields, UNKNOWN_FIELDS);
 export type CreateCharacter = z.infer<typeof createCharacterSchema>;
 
-/** Fields left out stay as they are. */
 export const updateCharacterSchema = z
   .strictObject(characterFields, UNKNOWN_FIELDS)
   .partial()
@@ -206,7 +198,6 @@ const MODEL_TEXT_TOO_LONG = `Не більше ${MODEL_TEXT_MAX} символі�
 export const modelSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
-  /** As Google knows it. */
   name: z.string().min(1),
   createdAt: z.iso.datetime(),
 });
@@ -229,7 +220,6 @@ const modelFields = {
 export const createModelSchema = z.strictObject(modelFields, UNKNOWN_FIELDS);
 export type CreateModel = z.infer<typeof createModelSchema>;
 
-/** Fields left out stay as they are. */
 export const updateModelSchema = z
   .strictObject(modelFields, UNKNOWN_FIELDS)
   .partial()
@@ -276,13 +266,11 @@ export const approveAllResultSchema = z.object({
 });
 export type ApproveAllResult = z.infer<typeof approveAllResultSchema>;
 
-/** Shots that lost their approval. */
 export const undoApprovalsResultSchema = z.object({ shotIds: z.array(z.string()) });
 export type UndoApprovalsResult = z.infer<typeof undoApprovalsResultSchema>;
 
 export type StartRefusal = "has_issues" | "active_take";
 
-/** Why a new take of the shot cannot be started now; null when it can. */
 export function startRefusal(shot: ShotView): StartRefusal | null {
   if (shot.issues.length > 0) return "has_issues";
   if (shot.takes.some((take) => take.status === "queued" || take.status === "generating")) {
@@ -294,7 +282,6 @@ export function startRefusal(shot: ShotView): StartRefusal | null {
 
 export type TakeRefusal = "take_not_found" | "stale" | "unfinished";
 
-/** Why this take cannot be approved, also by hand; null when it can. */
 export function takeRefusal(shot: ShotView, takeId: string): TakeRefusal | null {
   const take = shot.takes.find((t) => t.id === takeId);
   if (!take) return "take_not_found";
@@ -318,7 +305,6 @@ export function approveAllRefusal(shot: ShotView, takeId: string): ApprovalSkipR
   return takeRefusal(shot, takeId);
 }
 
-/** The only place that decides which shots "run all" takes. */
 export function isIncludedInRunAll(shot: ShotView): boolean {
   const hasCurrentImage = shot.takes.some(
     (take) => take.status === "done" && take.shotVersion === shot.version,
@@ -334,7 +320,6 @@ export function isIncludedInRunAll(shot: ShotView): boolean {
 /** Our own image of a finished take. Use it instead of `imageUrl`, which may expire. */
 export const takeImagePath = (takeId: string) => `/api/takes/${encodeURIComponent(takeId)}/image`;
 
-/** Shots that got a new take; empty when there is nothing to run. */
 export const runAllResultSchema = z.object({ shotIds: z.array(z.string()) });
 export type RunAllResult = z.infer<typeof runAllResultSchema>;
 
@@ -349,7 +334,6 @@ export const queueItemSchema = z.object({
 });
 export type QueueItem = z.infer<typeof queueItemSchema>;
 
-/** Running takes first, then waiting ones in the order they will start. */
 export const queueSchema = z.object({ items: z.array(queueItemSchema) });
 export type Queue = z.infer<typeof queueSchema>;
 
@@ -360,7 +344,6 @@ export const moveTakeSchema = z.strictObject(
 );
 export type MoveTake = z.infer<typeof moveTakeSchema>;
 
-/** `type` is the SSE event name, `data` is its JSON payload. */
 export const serverEventSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("scene.updated"),
@@ -387,7 +370,6 @@ export const serverEventSchema = z.discriminatedUnion("type", [
 ]);
 export type ServerEvent = z.infer<typeof serverEventSchema>;
 
-/** The only error format for all routes. `message` is safe to show to the user. */
 export const apiErrorSchema = z.object({
   error: z.object({
     code: z.enum([

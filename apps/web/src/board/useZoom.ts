@@ -32,11 +32,7 @@ interface Zoom extends Point {
 
 const FIT: Zoom = { scale: 1, x: 0, y: 0 };
 
-/**
- * A picture in a stage: a click zooms to its place or back, the wheel zooms around the pointer,
- * a zoomed picture can be dragged.
- * Another picture starts without a zoom.
- */
+/** Another picture starts without a zoom. */
 export function useZoom(pictureId: string) {
   const [state, setState] = useState<{ pictureId: string; zoom: Zoom | null } | null>(null);
   const zoom = state?.pictureId === pictureId ? state.zoom : null;
@@ -142,7 +138,6 @@ function around(stage: HTMLElement, at: Point, from: Zoom, scale: number): Zoom 
   return inside(stage, scale, at.x - (at.x - from.x) * ratio, at.y - (at.y - from.y) * ratio);
 }
 
-/** The size of the whole picture in the stage before any zoom. */
 function fitted(stage: HTMLElement) {
   // The first one may be the previous picture, which is fading out.
   const image = stage.querySelector<HTMLImageElement>("img:last-of-type");

@@ -31,7 +31,6 @@ const TAKE_COLUMNS = `
 
 const now = () => new Date().toISOString();
 
-/** Takes of all shots of a scene, oldest first. */
 export function listTakes(db: Db, sceneId: string): Take[] {
   const rows = db
     .prepare(
@@ -60,7 +59,6 @@ export function isTakeDone(db: Db, id: string): boolean {
   return db.prepare("SELECT 1 FROM takes WHERE id = ? AND status = 'done'").get(id) !== undefined;
 }
 
-/** The new take is the last one in the queue. */
 export function insertTake(db: Db, take: NewTake): void {
   db.prepare(
     `INSERT INTO takes (id, shot_id, shot_version, status, prompt, seed, created_at, queue_position)
@@ -69,7 +67,6 @@ export function insertTake(db: Db, take: NewTake): void {
   ).run({ ...take, id: randomUUID(), createdAt: now() });
 }
 
-/** Moves the waiting take of a shot, if there is one, to the current version of the shot. */
 export function refreshQueuedTake(db: Db, shotId: string, prompt: string): void {
   db.prepare(
     `UPDATE takes SET prompt = ?, shot_version = (SELECT version FROM shots WHERE id = shot_id)
@@ -77,7 +74,6 @@ export function refreshQueuedTake(db: Db, shotId: string, prompt: string): void 
   ).run(prompt, shotId);
 }
 
-/** Shots that show the character and have a take that has not started yet. */
 export function listWaitingShotIds(db: Db, characterId: string): string[] {
   return db
     .prepare(
@@ -108,7 +104,6 @@ export interface WaitingTake {
   position: number;
 }
 
-/** In the order they will start. */
 export function listWaitingTakes(db: Db): WaitingTake[] {
   return db
     .prepare(

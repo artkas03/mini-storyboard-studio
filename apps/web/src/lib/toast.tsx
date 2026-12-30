@@ -16,7 +16,6 @@ interface Toast {
 
 interface ShownToast extends Toast {
   id: number;
-  /** Where the focus goes back to when the pressed button disappears. */
   opener: Element | null;
 }
 

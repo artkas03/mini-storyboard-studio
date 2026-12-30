@@ -11,16 +11,13 @@ export type UsableAnswer = Extract<CheckedAnswer, { usable: true }>;
 
 export interface BreakdownResult {
   answer: UsableAnswer | null;
-  /** The model that gave `answer`. */
   model: string | null;
   /** Set when a correction request failed, so corrections ended early. */
   interruption: LlmError | null;
-  /** Why the last answer could not be used, for the log. */
   rejection: string | null;
 }
 
 export interface BreakdownContext extends CheckContext {
-  /** The name that the provider knows. */
   model: string;
   /** Takes over for the rest of the breakdown when `model` is overloaded, silent or out of quota. */
   reserveModel: string | null;
@@ -29,13 +26,10 @@ export interface BreakdownContext extends CheckContext {
 /** One request to the model, for the log. Holds no scene text. */
 export interface RequestReport extends LlmAnswerDetails {
   model: string;
-  /** Starts from 1. */
   attempt: number;
   durationMs: number;
   outcome: "answered" | "unusable" | BreakdownErrorCode;
-  /** Only for a usable answer. */
   problems?: number;
-  /** Why the request failed, such as the limit that was reached. */
   reason?: string;
 }
 
@@ -110,7 +104,6 @@ type Outcome = Pick<RequestReport, "outcome" | "problems" | "reason">;
 interface Reply {
   raw: string;
   model: string;
-  /** The outcome is known only after the answer is checked. */
   report: (result: Outcome) => void;
 }
 
@@ -180,7 +173,6 @@ function failureOutcome(error: unknown): Outcome {
   return { outcome: code, ...(cause instanceof Error && { reason: cause.message }) };
 }
 
-/** The user should know that the reserve model was tried as well. */
 function bothFailed(error: unknown): unknown {
   if (!(error instanceof LlmError)) return error;
 

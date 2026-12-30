@@ -1,14 +1,12 @@
 import type { CSSProperties, ReactNode } from "react";
 import { useMeasured } from "../lib/useMeasured.ts";
 
-/** The first row of the header. */
 export const HEADER_ROW = "flex min-h-9 flex-wrap items-center gap-x-4 gap-y-2";
 
 interface BoardFrameProps {
   header: ReactNode;
   remarks?: ReactNode;
   queue: ReactNode;
-  /** Cards. */
   children: ReactNode;
 }
 

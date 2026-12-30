@@ -62,7 +62,6 @@ export const queueQuery = queryOptions({
   queryFn: ({ signal }) => readLatest(QUEUE, () => fetchQueue(signal)),
 });
 
-/** Every opened scene. */
 export const scenesKey = ["scene"];
 
 export const sceneQuery = (id: string) =>

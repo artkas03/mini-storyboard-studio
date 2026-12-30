@@ -23,11 +23,8 @@ export const settingsSchema = z
       minShotDurationSec: numberInRange("Мінімальна тривалість шоту", 1, 60),
       maxShotDurationSec: numberInRange("Максимальна тривалість шоту", 1, 60),
       wordsPerSecond: numberInRange("Темп мовлення, слів за секунду", 0.5, 10),
-      /** How many times the LLM is asked to correct its answer after the first request. */
       llmCorrectionAttempts: integerInRange("Кількість виправлень", 0, 5),
-      /** One of the saved models. */
       llmModelId: z.string("Виберіть модель").min(1, "Виберіть модель"),
-      /** Takes over when the main model is overloaded or silent. Null when there is none. */
       reserveLlmModelId: z
         .string("Виберіть запасну модель")
         .min(1, "Виберіть запасну модель")

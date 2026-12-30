@@ -18,7 +18,6 @@ type Draft = Record<FieldName, string>;
 
 const EMPTY: Draft = { name: "", look: "", outfit: "" };
 
-/** The character to edit; `id` is null for a new one. */
 export interface CharacterTarget {
   id: string | null;
 }

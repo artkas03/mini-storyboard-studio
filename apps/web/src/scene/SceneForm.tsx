@@ -17,11 +17,8 @@ interface SceneFormProps {
   savedText: string;
   /** The text of a scene that could not be split: that scene is retried instead. */
   isAlreadySent?: boolean;
-  /** The text belongs to another scene, which stays as it is. */
   isNewVersion?: boolean;
-  /** Puts the cursor into the text. */
   isFocused?: boolean;
-  /** The text is still on its way. */
   isLoading?: boolean;
 }
 

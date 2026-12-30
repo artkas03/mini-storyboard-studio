@@ -3,7 +3,6 @@ import { setTimeout as sleep } from "node:timers/promises";
 export interface ImageRequest {
   prompt: string;
   seed: string;
-  /** Aborted when the result is no longer needed. */
   signal: AbortSignal;
 }
 
@@ -11,11 +10,9 @@ export interface ImageGenerator {
   generate(request: ImageRequest): Promise<{ imageUrl: string }>;
 }
 
-/** An expected refusal of the generator. `message` is shown to the user. */
 export class GenerationError extends Error {}
 
 export interface SimulationDeps {
-  /** From 0 up to, but not including, 1, like Math.random. */
   random: () => number;
   wait: (ms: number, signal: AbortSignal) => Promise<void>;
 }

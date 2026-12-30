@@ -269,7 +269,6 @@ describe("editing a model", () => {
       checkModel.mockImplementation(() => answered);
     });
 
-    /** The request is sent, but its check is not finished. */
     async function startEdit(id: string, payload: object) {
       const calls = checkModel.mock.calls.length;
       const response = edit(id, payload).then((answer) => answer);

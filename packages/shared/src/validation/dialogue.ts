@@ -103,7 +103,6 @@ function toSourceWords(
 interface ChangedLine {
   issue: ValidationIssue;
   words: number;
-  /** Where in the scene the original text was expected. */
   at: number;
 }
 

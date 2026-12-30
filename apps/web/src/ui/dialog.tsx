@@ -124,7 +124,6 @@ export function DialogContent(props: DialogContentProps) {
   );
 }
 
-/** A panel from the left edge, for narrow screens. */
 export function DrawerContent({ title, children }: { title: string; children: ReactNode }) {
   const returnFocus = useReturnFocus();
 
@@ -146,10 +145,8 @@ export function DrawerContent({ title, children }: { title: string; children: Re
 interface AlertContentProps {
   title: string;
   text: string;
-  /** The buttons; the first one gets the focus. */
   children: ReactNode;
   onEscapeKeyDown: () => void;
-  /** Null when the focus goes back to the opener. */
   getNextFocus: () => HTMLElement | null;
 }
 

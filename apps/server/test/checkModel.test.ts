@@ -25,7 +25,6 @@ const reply = (body: unknown, status = 200) =>
 const refuse = (status: number, message = "Secret detail") =>
   reply({ error: { code: status, message } }, status);
 
-/** Resolves to the error, or to null when the model is accepted. */
 const check = (name: string, signal = new AbortController().signal, key: string | null = "test-key") =>
   createModelCheck(key)(name, signal).then(
     () => null,

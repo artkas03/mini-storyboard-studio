@@ -18,7 +18,6 @@ import { runInTime } from "./timeLimit.ts";
 const NO_IMAGE = "Не вдалося завантажити зображення з генератора. Запустіть ще раз.";
 
 const RETRY_DELAY_MS = 5_000;
-/** For the generator and the download of its image together. */
 const GENERATION_TIMEOUT_MS = 2 * 60_000;
 
 export interface QueueOptions {
@@ -65,13 +64,11 @@ export class GenerationQueue {
     this.timeoutMs = options.timeoutMs ?? GENERATION_TIMEOUT_MS;
   }
 
-  /** Call once on start: generations of the previous process will never finish. */
   recover(): void {
     requeueInterrupted(this.db);
     this.advance();
   }
 
-  /** Call after new takes are saved. */
   takesAdded(): void {
     this.advance();
   }

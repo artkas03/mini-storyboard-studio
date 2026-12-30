@@ -48,7 +48,6 @@ export function usePicture(url: string | null): Picture {
   };
 }
 
-/** Which of the pictures are loaded, in the same order. */
 export function useLoaded(urls: readonly (string | null)[]): boolean[] {
   // A string, because a snapshot has to be equal to itself until something changes.
   const flags = useSyncExternalStore(subscribe, () =>

@@ -1,6 +1,5 @@
 import { useCallback, useState } from "react";
 
-/** The size of an element in pixels, kept up to date. */
 export function useMeasured(dimension: "offsetWidth" | "offsetHeight") {
   const [size, setSize] = useState(0);
 

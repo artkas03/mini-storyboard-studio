@@ -2,11 +2,8 @@ import { TEXTS } from "../texts.ts";
 import { Button } from "./button.tsx";
 
 interface FormFooterProps {
-  /** What went wrong with the form as a whole. */
   error: string | null;
-  /** What saving will also do. */
   note?: string | false | null;
-  /** Something in the form has to be corrected first. */
   isBlocked?: boolean;
   isBusy: boolean;
   submitLabel?: string;

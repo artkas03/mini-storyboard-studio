@@ -6,7 +6,6 @@ let isFirstPage = true;
 interface PageTitleProps {
   children: ReactNode;
   className?: string;
-  /** For a title that may be cut. */
   tooltip?: string;
 }
 

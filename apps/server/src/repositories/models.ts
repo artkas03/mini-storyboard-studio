@@ -37,7 +37,6 @@ export function saveModel(db: Db, { id, title, name }: Model): void {
   db.prepare("UPDATE models SET title = ?, name = ? WHERE id = ?").run(title, name, id);
 }
 
-/** Returns false when there is no such model. */
 export function deleteModel(db: Db, id: string): boolean {
   return db.prepare("DELETE FROM models WHERE id = ?").run(id).changes === 1;
 }

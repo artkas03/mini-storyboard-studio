@@ -10,7 +10,6 @@ import { KeyHelp, SceneAlert } from "./SceneAlert.tsx";
 import { SceneForm } from "./SceneForm.tsx";
 
 interface NewSceneProps {
-  /** The scene whose text the form starts with. */
   from: string | null;
 }
 

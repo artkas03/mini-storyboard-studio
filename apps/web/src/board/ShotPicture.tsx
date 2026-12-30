@@ -12,14 +12,12 @@ interface ShotPictureProps {
   shot: ShotView;
   take: Take | undefined;
   picture: Picture;
-  /** Why the last action on this shot did not work. */
   actionError: string | null;
   onOpen: () => void;
   openLabel: string;
   onEnlarge: () => void;
 }
 
-/** The frame keeps its size in every state, so nothing moves when a result arrives. */
 export function ShotPicture(props: ShotPictureProps) {
   const { shot, take, picture, actionError, onOpen, openLabel, onEnlarge } = props;
   const active = activeTake(shot);
@@ -58,7 +56,6 @@ export function ShotPicture(props: ShotPictureProps) {
   );
 }
 
-/** Shown while its frame is hovered. */
 export function EnlargeButton({ n, onClick }: { n: number; onClick: () => void }) {
   return (
     <IconButton

@@ -2,7 +2,6 @@ import type { SceneListItem } from "@storyboard/shared";
 import { TEXTS } from "../texts.ts";
 
 export interface SceneDay {
-  /** The start of the local day. */
   start: number;
   label: string;
   scenes: SceneListItem[];

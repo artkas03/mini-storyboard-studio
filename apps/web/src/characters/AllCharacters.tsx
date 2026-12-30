@@ -6,11 +6,9 @@ import { Menu, MenuContent, MenuItem, MenuLabel, MenuTrigger } from "../ui/menu.
 import type { NamedId } from "./SceneCharacters.tsx";
 
 interface AllCharactersProps {
-  /** How many are not in the row. */
   hiddenCount: number;
   inScene: readonly NamedId[];
   others: readonly NamedId[];
-  /** Null is for a new character. */
   onChoose: (id: string | null) => void;
   ref: Ref<HTMLButtonElement>;
 }

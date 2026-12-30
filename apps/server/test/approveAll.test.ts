@@ -45,7 +45,6 @@ afterEach(async () => {
 });
 
 let seq = 0;
-/** A take in the given state; finished and of the current version by default. */
 function addTake(shotId: string, { status = "done", version = 1 } = {}): ApprovalPair {
   const takeId = `take-${++seq}`;
   db.prepare(

@@ -1,4 +1,3 @@
-/** The scene from the assignment. */
 export const SAMPLE_SCENE = `INT. ROOFTOP RESTAURANT — EVENING
 
 MAYA (28, red silk dress) waits at a corner table, city lights behind her.

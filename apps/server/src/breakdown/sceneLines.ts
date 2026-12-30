@@ -56,7 +56,6 @@ interface MissingLines {
 export function findMissingLines(
   { sourceText, characters }: Scene,
   drafts: readonly Pick<ShotDraft, "action" | "line">[],
-  /** Line numbers that each shot claims. Numbers outside the scene mean nothing. */
   sources: readonly (readonly number[])[],
   /** Speech whose loss the dialogue check reports itself. */
   checkedSpeech: string,

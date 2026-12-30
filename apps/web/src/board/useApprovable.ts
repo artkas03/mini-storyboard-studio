@@ -3,7 +3,6 @@ import { pictureUrl, shownTake } from "./shotState.ts";
 import type { Picks } from "./usePicks.ts";
 import { useLoaded } from "./usePicture.ts";
 
-/** The shown takes that "approve all" would approve now. */
 export function useApprovable(shots: readonly ShotView[], picks: Picks): ApprovalPair[] {
   const shown = shots.flatMap((shot) => {
     const take = shownTake(shot, picks[shot.id] ?? null);

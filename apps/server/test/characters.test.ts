@@ -87,7 +87,6 @@ async function finish(index: number): Promise<void> {
   await settle();
 }
 
-/** The second shot of the scene shows only Claire. */
 function addClaireShot(sceneId: string): void {
   const [shot] = listShots(db, sceneId) as [Shot];
   const draft = { ...shot, characters: ["claire"], outfits: { claire: "grey suit" } };

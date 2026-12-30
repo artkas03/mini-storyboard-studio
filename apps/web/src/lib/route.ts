@@ -9,13 +9,11 @@ export type Route =
 const NAVIGATED = "app:navigated";
 
 export const newScenePath = "/new";
-/** The form with the text of a scene, to make another scene of it. */
 export const newVersionPath = (sceneId: string) =>
   `${newScenePath}?from=${encodeURIComponent(sceneId)}`;
 export const settingsPath = "/settings";
 export const scenePath = (sceneId: string) => `/scenes/${encodeURIComponent(sceneId)}`;
 
-/** Where the page is, as `navigate` takes it. */
 const currentPath = () => window.location.pathname + window.location.search;
 
 function parseRoute(address: string): Route {
@@ -49,7 +47,6 @@ export function blockLeaving(ask: AskToLeave): () => void {
 
 interface NavigateOptions {
   replace?: boolean;
-  /** Nothing can be lost any more. */
   isSaved?: boolean;
 }
 

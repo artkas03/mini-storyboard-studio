@@ -10,7 +10,6 @@ import type { Db } from "../db/open.ts";
 import { insertCharacter, listCharacters, saveCharacter } from "../repositories/characters.ts";
 import { applyToShots } from "./shots.ts";
 
-/** Returns null when the name is taken. */
 export function createCharacter(db: Db, input: CreateCharacter): Character | null {
   const character = { id: randomUUID(), ...input };
   if (isNameTaken(listCharacters(db), character)) return null;

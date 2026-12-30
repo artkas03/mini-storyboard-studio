@@ -129,7 +129,6 @@ describe("the limit of 3", () => {
     queue.sceneDeleted("gone");
     await settle();
 
-    // Someone starts another take while the cancelled ones are still running.
     addScene(db, "later", 1);
     queueScene(db, "later");
     queue.takesAdded();

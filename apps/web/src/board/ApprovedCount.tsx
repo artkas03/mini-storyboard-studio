@@ -5,12 +5,10 @@ import { StatusIcon } from "./StatusIcon.tsx";
 interface ApprovedCountProps {
   approved: number;
   total: number;
-  /** Follows the numbers. Without room it wraps, and the fixed height hides it whole. */
   word?: string;
   className?: string;
 }
 
-/** Has the mark of an approved shot, so the numbers need no legend. */
 export function ApprovedCount({ approved, total, word, className }: ApprovedCountProps) {
   const label = TEXTS.progress(approved, total);
 

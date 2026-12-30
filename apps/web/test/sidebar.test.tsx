@@ -129,7 +129,6 @@ describe("pages", () => {
     expect(server.count(NEXT)).toBe(1);
   });
 
-  /** One day over three pages, then an older day. */
   function longDay(): Record<string, (() => Response | Promise<Response>)[]> {
     const page = (id: string, nextCursor: string | null, scene = a) => () =>
       json(sceneList([{ ...scene, id, title: `Scene ${id}` }], { nextCursor }));

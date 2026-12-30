@@ -6,11 +6,9 @@ export type Picks = Readonly<Record<string, PickedTake>>;
 
 interface PicksState {
   picks: Picks;
-  /** The approved take of each shot when the picks were last brought up to date. */
   approved: Readonly<Record<string, string | null>>;
 }
 
-/** Which take each card shows by the user's choice. */
 export function usePicks(shots: readonly ShotView[]) {
   const [state, setState] = useState<PicksState>({ picks: {}, approved: {} });
 

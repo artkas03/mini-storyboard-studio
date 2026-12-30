@@ -4,12 +4,10 @@ import { cn } from "../lib/cn.ts";
 interface IconTextProps {
   icon: LucideIcon;
   text: string;
-  /** The full phrase behind the short text. */
   label: string;
   className?: string;
 }
 
-/** A short value with an icon in place of an explaining sentence. */
 export function IconText({ icon: Icon, text, label, className }: IconTextProps) {
   return (
     <span

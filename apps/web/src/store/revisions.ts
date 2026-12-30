@@ -10,7 +10,6 @@ export function touch(key: string): void {
   counts.set(key, revisionOf(key) + 1);
 }
 
-/** Reads again if something newer arrived during the read. */
 export async function readLatest<T>(key: string, read: () => Promise<T>): Promise<T> {
   for (;;) {
     const before = revisionOf(key);

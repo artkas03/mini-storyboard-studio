@@ -1,4 +1,3 @@
-/** Stubs of the wires that join a card to its neighbours. Decoration only. */
 export function Wires({ from = true, to = true }: { from?: boolean; to?: boolean }) {
   return (
     <span aria-hidden>

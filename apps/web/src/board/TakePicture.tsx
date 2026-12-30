@@ -14,13 +14,11 @@ interface TakePictureProps {
   /** Something else in the frame already shows that work goes on. */
   isBusy?: boolean;
   isPressed?: boolean;
-  /** Shows all of the picture; otherwise it fills the frame and may be cut. */
   isWhole?: boolean;
   onClick: (event: MouseEvent) => void;
   className?: string;
 }
 
-/** A large picture that can be pressed. Fills its frame in every state. */
 export function TakePicture(props: TakePictureProps) {
   const { picture, label, isStale, isBusy = false, isPressed, isWhole } = props;
   const { onClick, className } = props;

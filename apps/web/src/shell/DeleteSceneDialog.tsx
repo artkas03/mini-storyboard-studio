@@ -12,7 +12,6 @@ interface DeleteSceneDialogProps {
   onArchive: (scene: SceneListItem) => void;
   /** Called before the row disappears. */
   onDelete: (scene: SceneListItem) => void;
-  /** Where the focus goes when the opener is gone. */
   getNextFocus: () => HTMLElement | null;
 }
 

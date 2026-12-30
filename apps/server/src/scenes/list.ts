@@ -25,7 +25,6 @@ function toListItem(db: Db, { sourceText: _, ...scene }: Scene): SceneListItem {
 /** A position instead of a scene id: that scene may be deleted before the next request. */
 const toCursor = ({ createdAt, id }: ScenePosition) => `${createdAt}_${id}`;
 
-/** Returns null when the text is not a cursor. */
 export function parseCursor(cursor: string): ScenePosition | null {
   const [, createdAt, id] = /^(\d{4}-\d\d-\d\dT[\d:.]+Z)_(.+)$/.exec(cursor) ?? [];
 

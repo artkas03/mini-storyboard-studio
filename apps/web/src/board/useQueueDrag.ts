@@ -18,7 +18,6 @@ interface Rows {
   waiting: readonly QueueItem[];
 }
 
-/** What was true when the row was lifted. */
 interface Drag {
   rows: Rows;
   item: QueueItem;

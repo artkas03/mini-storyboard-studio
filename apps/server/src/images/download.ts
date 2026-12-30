@@ -12,7 +12,6 @@ export const IMAGE_TYPES: Record<string, string> = {
   "image/webp": "webp",
 };
 
-/** The source is unreachable or answered with something else than an image. */
 export class ImageSourceError extends Error {}
 
 export async function downloadImage(

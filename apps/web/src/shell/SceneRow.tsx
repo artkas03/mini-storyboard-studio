@@ -28,7 +28,6 @@ export interface MenuState {
 const hoursAndMinutes = new Intl.DateTimeFormat("uk", { hour: "2-digit", minute: "2-digit" });
 
 export function SceneRow({ scene, isCurrent, motion, menu, onAction, onNavigate }: SceneRowProps) {
-  // Tells apart scenes with the same title.
   const created = TEXTS.scenes.createdAt(hoursAndMinutes.format(new Date(scene.createdAt)));
 
   return (

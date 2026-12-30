@@ -3,7 +3,6 @@ import { SEED_CHARACTERS } from "../src/db/seed.ts";
 import { createSimulatedGenerator, GenerationError } from "../src/generation/generator.ts";
 import { buildImagePrompt } from "../src/generation/prompt.ts";
 
-/** Answers with the given numbers in turn: the first sets the duration, the second the outcome. */
 function simulate(...numbers: number[]) {
   const waits: number[] = [];
   const generator = createSimulatedGenerator({

@@ -44,7 +44,6 @@ export function BoardBar({ detail, summary, approvals }: BoardBarProps) {
         >
           {time}
         </span>
-        {/* Gives way before the title does, and loses only the word. */}
         <ApprovedCount
           approved={summary.approved}
           className="mr-auto shrink-[9999] text-sm leading-5"
@@ -84,7 +83,6 @@ function ConnectionNote() {
   );
 }
 
-/** Takes the place of the queue panel on narrow screens. */
 function TurnChips({ turns }: { turns: readonly TurnItem[] }) {
   return (
     <fieldset

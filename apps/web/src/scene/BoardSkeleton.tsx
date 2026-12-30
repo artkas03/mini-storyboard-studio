@@ -11,7 +11,6 @@ import { Wires } from "../ui/Wires.tsx";
  */
 const CARDS = Array.from({ length: 13 }, (_, index) => index);
 
-/** The board without a scene yet; the children are the first row of its header. */
 export function BoardSkeleton({ children }: { children?: ReactNode }) {
   return (
     <BoardFrame

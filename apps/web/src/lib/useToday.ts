@@ -24,5 +24,4 @@ function subscribe(onChange: () => void): () => void {
   };
 }
 
-/** The start of the current local day; changes at midnight. */
 export const useToday = () => useSyncExternalStore(subscribe, startOfToday);

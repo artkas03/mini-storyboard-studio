@@ -30,7 +30,6 @@ export const doneTakes = (shot: ShotView) => shot.takes.filter((take) => take.st
 
 export const hasCurrentImage = (shot: ShotView) => doneTakes(shot).some((take) => !isStale(take, shot));
 
-/** The last generation failed and nothing has changed since. */
 export function lastFailure(shot: ShotView): Take | undefined {
   const last = shot.takes.at(-1);
   return last?.status === "error" && !isStale(last, shot) ? last : undefined;
@@ -48,7 +47,6 @@ export function shotStatus(shot: ShotView): ShotStatus {
   return hasCurrentImage(shot) ? "ready" : "idle";
 }
 
-/** Place among the waiting takes of all scenes; undefined until the queue is known. */
 export function queuePlace(queue: Queue | undefined, shotId: string): number | undefined {
   const waiting = queue?.items.filter(isWaiting) ?? [];
   const index = waiting.findIndex((item) => item.shotId === shotId);
@@ -56,7 +54,6 @@ export function queuePlace(queue: Queue | undefined, shotId: string): number | u
   return index < 0 ? undefined : index + 1;
 }
 
-/** Our own copy: the generator's link may expire. Null while there is no picture. */
 export const pictureUrl = (take: Take): string | null =>
   take.status === "done" && take.imageUrl !== null ? takeImagePath(take.id) : null;
 
@@ -82,9 +79,7 @@ export const takeNumber = (shot: ShotView, take: Take) => shot.takes.indexOf(tak
 
 export interface PickedTake {
   takeId: string;
-  /** The newest finished take at that moment. */
   newestId: string | undefined;
-  /** The version of the shot at that moment. */
   version: number;
 }
 
@@ -136,13 +131,11 @@ export function losesPicture(shot: ShotView, characters: readonly Character[]): 
   return good.length > 0 && good.every(({ id }) => lost.some((take) => take.id === id));
 }
 
-/** What "generate" is called for this shot; null when a new take cannot be started now. */
 export function generateLabel(shot: ShotView): string | null {
   if (startRefusal(shot) !== null) return null;
   return shot.takes.length > 0 ? TEXTS.shot.generateAgain : TEXTS.shot.generate;
 }
 
-/** Splits a line after the last word that still fits. */
 export function splitAtLimit(text: string, limit: number): [fits: string, extra: string] {
   const parts = text.split(/(?<=\s)/);
   let fits = "";

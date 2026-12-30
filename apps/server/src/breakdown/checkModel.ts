@@ -14,7 +14,6 @@ const MODEL_NAME = /^(?:models\/)?[a-z0-9]+(?:[._-][a-z0-9]+)*$/i;
  */
 export type CheckModel = (name: string, signal: AbortSignal) => Promise<void>;
 
-/** Asks Google for the description of a model, which is free, unlike a generation. */
 export function createModelCheck(apiKey: string | null): CheckModel {
   if (!apiKey) {
     return async () => {

@@ -86,7 +86,6 @@ export function take(id: string, status: TakeStatus, overrides: Partial<Take> = 
   };
 }
 
-/** Answers to everything the page reads besides the scene. */
 export const model = (id: string, title: string): Model => ({
   id,
   title,
@@ -109,7 +108,6 @@ export const baseRoutes: Record<string, Answer[]> = {
   ],
 };
 
-/** Stands in for the browser's EventSource; a test decides what the server sends. */
 export class FakeEventSource extends EventTarget {
   static readonly CLOSED = 2;
   static all: FakeEventSource[] = [];
@@ -149,12 +147,10 @@ export class FakeEventSource extends EventTarget {
   }
 }
 
-/** Stands in for the browser's layout: a test says whether the end of the list is in view. */
 export class FakeIntersectionObserver {
   private static readonly active = new Set<FakeIntersectionObserver>();
   private static isInView = false;
 
-  /** Like a browser, tells every observer about a change. */
   static setInView(isInView: boolean): void {
     FakeIntersectionObserver.isInView = isInView;
     for (const observer of FakeIntersectionObserver.active) observer.observe();
@@ -195,7 +191,6 @@ export function stubPictures(mode: "cached" | "manual"): void {
   vi.spyOn(HTMLImageElement.prototype, "naturalWidth", "get").mockReturnValue(isCached ? 360 : 0);
 }
 
-/** What jsdom lacks. */
 export function stubBrowser(): void {
   FakeEventSource.all = [];
   FakeIntersectionObserver.reset();
@@ -257,7 +252,6 @@ export function deferred<T>(): Deferred<T> {
 
 type Answer = () => Response | Promise<Response>;
 
-/** Answers requests to each "METHOD /path" in order; the last answer repeats. */
 export function fakeServer(routes: Record<string, Answer[]>) {
   const calls: { route: string; signal: AbortSignal | null; body: unknown }[] = [];
 

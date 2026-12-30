@@ -5,7 +5,6 @@ import { DiscardDialog } from "./DiscardDialog.tsx";
 interface FormDialogProps {
   title: string;
   className?: string;
-  /** Closing asks first while there is text to lose. */
   hasUnsavedText: boolean;
   /** Why the last try to save has failed; each new one moves the focus to its field. */
   failure: object | null;

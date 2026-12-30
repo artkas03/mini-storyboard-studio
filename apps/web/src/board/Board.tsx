@@ -64,7 +64,6 @@ const ENTRANCE_DELAYS = Array.from({ length: ENTRANCE_ITEMS }, (_, index) => ({
   animationDelay: `${index * ENTRANCE_STEP_MS}ms`,
 }));
 
-/** Remarks that belong to no shot: lost lines, corrections that were cut short, unchecked lines. */
 function SceneRemarks({ scene: { breakdownError, breakdownIssues } }: Pick<SceneDetail, "scene">) {
   const notes = breakdownIssues.filter(({ code }) => code === "text_not_checked");
   const problems = breakdownIssues.filter((issue) => !notes.includes(issue));

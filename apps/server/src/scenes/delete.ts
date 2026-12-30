@@ -16,7 +16,6 @@ export interface SceneRemovalDeps {
   log: Pick<FastifyBaseLogger, "warn">;
 }
 
-/** Returns false when there is no such scene. */
 export async function removeScene(
   { db, breakdown, queue, images, changes, log }: SceneRemovalDeps,
   sceneId: string,

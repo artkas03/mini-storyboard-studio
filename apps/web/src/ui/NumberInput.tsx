@@ -3,7 +3,6 @@ import { stepNumber } from "../lib/number.ts";
 
 interface NumberInputProps extends Omit<ComponentProps<"input">, "type" | "onChange"> {
   value: string;
-  /** For the arrow keys. */
   step: number;
   onChange: (value: string) => void;
 }

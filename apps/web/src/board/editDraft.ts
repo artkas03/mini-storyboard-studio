@@ -21,7 +21,6 @@ export type EditField = (typeof EDIT_FIELDS)[number];
 export type FieldErrors = Partial<Record<EditField, string>>;
 
 export interface EditDraft {
-  /** As it was typed. */
   duration: string;
   action: string;
   /** Empty when nobody speaks. */
@@ -49,7 +48,6 @@ function toFields({ duration, action, speaker, text, characters }: EditDraft) {
   };
 }
 
-/** Broken limits, found by the same function that the server uses. */
 export function limitErrors(
   draft: EditDraft,
   limits: ShotLimits,
@@ -79,7 +77,6 @@ function fieldOf({ code, actual }: ValidationIssue, draft: EditDraft): EditField
   return "line";
 }
 
-/** Fields that are empty or not a number. */
 export function missingErrors(draft: EditDraft): FieldErrors {
   const parsed = updateShotSchema.safeParse(toFields(draft));
   const errors: FieldErrors = {};
@@ -112,7 +109,6 @@ export function changedFields(shot: ShotView, draft: EditDraft, acceptLine = fal
   return edit;
 }
 
-/** What saving takes away; null when nothing. */
 export function lossNote(
   shot: ShotView,
   edit: UpdateShot,
@@ -149,12 +145,10 @@ function twinOf(name: string, characters: readonly Character[]): Character | und
   return characters.find((character) => toNameKey(character.name) === toNameKey(name));
 }
 
-/** The listed characters that such names mean. */
 export function twinsOf(names: readonly string[], characters: readonly Character[]): Character[] {
   return characters.filter(({ id }) => names.some((name) => twinOf(name, characters)?.id === id));
 }
 
-/** Puts the listed character in place of the name, in the frame and as the speaker. */
 export function withTwin(
   draft: EditDraft,
   twin: Character,
@@ -164,7 +158,6 @@ export function withTwin(
   return { characters: [...new Set(draft.characters.map(swap))], speaker: swap(draft.speaker) };
 }
 
-/** The value of a field as a person reads it. */
 export function describe(
   { duration, action, line, characters: ids }: ShotView,
   field: EditField,
@@ -206,7 +199,6 @@ export function wordCount(draft: EditDraft, { wordsPerSecond }: ShotLimits): Wor
   };
 }
 
-/** The shortest whole duration that fits the line; null when no allowed one does. */
 export function fittingDuration(
   count: number,
   { minShotDurationSec, maxShotDurationSec, wordsPerSecond }: ShotLimits,

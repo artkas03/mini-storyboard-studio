@@ -12,7 +12,6 @@ interface LiveHandlers {
   onConnected: () => void;
 }
 
-/** Keeps one event stream open while the tab is visible. */
 export class LiveUpdates {
   private source: EventSource | null = null;
   private retryTimer: number | undefined;

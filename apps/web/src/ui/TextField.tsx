@@ -12,7 +12,6 @@ interface TextFieldProps {
   news?: string | undefined;
   placeholder?: string;
   isMultiline?: boolean;
-  /** Gets the focus when the dialog opens. */
   isFirst?: boolean;
   /** Keeps the focus, unlike a disabled field. */
   isLocked?: boolean;

@@ -15,7 +15,6 @@ export interface LlmRequest {
   onDetails?: (details: LlmAnswerDetails) => void;
 }
 
-/** For the log only; the breakdown does not depend on it. */
 export interface LlmAnswerDetails {
   finishReason?: string;
   inputTokens?: number;
@@ -23,7 +22,6 @@ export interface LlmAnswerDetails {
   thinkingTokens?: number;
 }
 
-/** The only thing the breakdown knows about a provider. Resolves to the raw answer text. */
 export interface LlmClient {
   generate(request: LlmRequest): Promise<string>;
 }

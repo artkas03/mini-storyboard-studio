@@ -34,7 +34,6 @@ const RETRY_DELAY_MS = 5_000;
 
 export interface RetryOptions {
   signal: AbortSignal;
-  /** Called before every pause, for the log. */
   onRetry: (error: unknown) => void;
   retryDelayMs?: number;
 }

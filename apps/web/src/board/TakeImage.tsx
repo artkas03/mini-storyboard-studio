@@ -6,7 +6,6 @@ import { isLoaded, type Picture, usePicture } from "./usePicture.ts";
 interface PictureImageProps {
   picture: Picture;
   className?: string;
-  /** Shows all of the picture; otherwise it fills the frame and may be cut. */
   isWhole?: boolean;
 }
 
@@ -43,7 +42,6 @@ export function PictureImage({ picture, className, isWhole = false }: PictureIma
   );
 }
 
-/** The address that this frame showed before the current one. */
 function usePrevious(url: string | null): string | null {
   const [shown, setShown] = useState({ url, previous: null as string | null });
   if (shown.url === url) return shown.previous;
@@ -52,7 +50,6 @@ function usePrevious(url: string | null): string | null {
   return shown.url;
 }
 
-/** A small picture. It is reloaded from the large one. */
 export function TakeImage({ url, className }: { url: string; className?: string }) {
   const picture = usePicture(url);
 

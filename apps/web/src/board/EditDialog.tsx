@@ -36,7 +36,6 @@ import type { Picture } from "./usePicture.ts";
 
 interface EditDialogProps {
   shot: ShotView;
-  /** The take that the card shows. */
   shown: Take | undefined;
   picture: Picture;
   onPick: (take: Take) => void;
@@ -210,7 +209,6 @@ function EditContent(props: EditDialogProps) {
 
 type FrameProps = Pick<EditDialogProps, "shot" | "shown" | "picture" | "onPick">;
 
-/** Its size does not depend on the picture, so nothing moves when it loads. */
 function Frame({ shot, shown, picture, onPick }: FrameProps) {
   const [isEnlarged, setEnlarged] = useState(false);
   const enlarge = () => setEnlarged(true);

@@ -21,7 +21,6 @@ export function settingsRoutes(app: FastifyInstance, db: Db): void {
   });
 }
 
-/** The names of the fields that point to a model that is gone. */
 function findMissingModels(db: Db, settings: Settings) {
   const fields = ["llmModelId", "reserveLlmModelId"] as const;
 

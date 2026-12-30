@@ -70,7 +70,6 @@ it("shows unchecked lines as a note, apart from the errors, and blocks nothing",
   expect(screen.getByRole("button", { name: /^Згенерувати всі/ })).toBeTruthy();
 });
 
-/** What the server tells every tab after a change. */
 function sendShot(shot: ShotView) {
   const data = { sceneId: "scene-1", shot, progress: { approved: 0, total: 1 } };
   act(() => FakeEventSource.last.send({ type: "shot.updated", data }));
@@ -182,7 +181,6 @@ describe("picture of a take", () => {
     stubPictures("manual");
   });
 
-  /** Finishes the picture of a take in every place that shows it. */
   function finish(id: string, event: "load" | "error" = "load") {
     const images = document.querySelectorAll(`img[src*="/${id}/"]`);
     expect(images.length).toBeGreaterThan(0);
@@ -312,7 +310,6 @@ describe("actions", () => {
     expect(status()).toBe("approved");
     expect(server.count(UNAPPROVE) + server.count(GENERATE)).toBe(0);
 
-    // Pressed on purpose, it works at once.
     button("Зняти затвердження").focus();
     press("Зняти затвердження");
     await waitFor(() => expect(status()).toBe("ready"));
@@ -391,7 +388,6 @@ describe("the shown take around an approval", () => {
       .map((thumb) => thumb.getAttribute("aria-label")?.replace(/,.*/, ""));
   const three = (overrides: Partial<ShotView> = {}) => shotView({ takes: [a, b, c], ...overrides });
 
-  /** Take 1 is looked at, then take 3 arrives and is shown. */
   async function openWithOldPick(routes: Routes = {}) {
     await openBoard(shotView({ takes: [a, b] }), routes);
     press("Дубль 1");
@@ -457,7 +453,6 @@ describe("the shown take around an approval", () => {
     press("Зняти затвердження");
     await waitFor(() => expect(shown()).toEqual(["Дубль 2"]));
     expect(findButton("Затвердити")).toBeTruthy();
-    // It can still be looked at.
     press("Дубль 1, застарілий");
     expect(shown()).toEqual(["Дубль 1"]);
   });
@@ -483,7 +478,6 @@ describe("the row of takes on the card", () => {
       "Дубль 12",
       "Усі дублі, ще 8",
     ]);
-    // The picked tile stays under the pointer.
     press("Дубль 11");
     expect(row()[2]).toBe("Дубль 11");
 
@@ -729,7 +723,6 @@ describe("large picture", () => {
     fireEvent.click(picture());
     expect(isZoomed()).toBe(true);
 
-    // The arrows move the zoomed picture and do not change the take.
     fireEvent.keyDown(picture(), { key: "ArrowLeft" });
     expect(dialog().getByText(/^Prompt of b/)).toBeTruthy();
 

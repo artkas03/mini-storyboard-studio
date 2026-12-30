@@ -159,7 +159,6 @@ interface LineFieldsProps extends EditFieldProps {
   characters: readonly Character[];
   onChange: (change: Partial<EditDraft>) => void;
   onReplace: (twin: Character) => void;
-  /** A remark about the line and the ways to solve what is wrong with it. */
   children: ReactNode;
 }
 

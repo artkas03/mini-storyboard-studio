@@ -1,12 +1,10 @@
 export interface Word {
   raw: string;
-  /** Normalised for comparison: case, apostrophes and outer punctuation do not matter. */
   key: string;
 }
 
 const APOSTROPHES = /[’‘ʼ`]/g;
 
-/** The same for every way to write a name: case, apostrophes and spaces do not matter. */
 export function toNameKey(name: string): string {
   return name.normalize("NFC").replace(APOSTROPHES, "'").replace(/\s+/g, " ").trim().toLowerCase();
 }
@@ -24,12 +22,10 @@ export function splitWords(text: string): Word[] {
     .filter((word) => word.key !== "");
 }
 
-/** For a message to the user: "2,5". */
 export const formatNumber = (value: number) => String(value).replace(".", ",");
 
 const SHORT_LENGTH = 200;
 
-/** For a message to the user. Cuts between words. */
 export function shorten(text: string): string {
   if (text.length <= SHORT_LENGTH) return text;
   return `${text.slice(0, SHORT_LENGTH).replace(/\s+\S*$/, "")}…`;

@@ -63,7 +63,6 @@ export const noImages: ImageStore = {
   remove: async () => {},
 };
 
-/** A split scene whose shots have no issues. Returns the shot ids in order. */
 export function addScene(db: Db, id: string, shotCount: number): string[] {
   db.prepare(
     `INSERT INTO scenes (id, title, source_text, breakdown_status, created_at)

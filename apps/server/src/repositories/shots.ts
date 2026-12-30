@@ -111,7 +111,6 @@ export function saveShotEdit(db: Db, shot: EditableShot): void {
   });
 }
 
-/** Raises the version of every shot that shows the character and has no approval. Returns their ids. */
 export function outdateUnapprovedShots(db: Db, characterId: string): string[] {
   return db
     .prepare(
@@ -128,7 +127,6 @@ export function saveApproval(db: Db, shotId: string, takeId: string): void {
   db.prepare("UPDATE shots SET approved_take_id = ? WHERE id = ?").run(takeId, shotId);
 }
 
-/** Returns false when there was no approval to remove. */
 export function removeApproval(db: Db, shotId: string): boolean {
   const { changes } = db
     .prepare(

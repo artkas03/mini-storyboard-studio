@@ -2,7 +2,6 @@ import type { Character } from "../domain.ts";
 import { splitWords, toNameKey } from "./words.ts";
 
 export interface Speech {
-  /** Character id. */
   speaker: string;
   /**
    * The first paragraph is certainly spoken. A script does not mark whether the next

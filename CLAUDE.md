@@ -48,7 +48,7 @@ Each agent may run as its own session, and all of them share this working copy a
 - Take limits from the settings, do not hardcode numbers. Exception: `MAX_CONCURRENT_GENERATIONS`, which is not a setting.
 - Keep logic separate from routes and components.
 - Split code into logical pieces: one function does one step. Inside a function, separate the steps with blank lines.
-- Do not write obvious comments. A comment explains why, or a non-obvious constraint, never what the code already says.
+- Write a comment only where the logic is not clear at once: it explains why, or a non-obvious constraint. Never repeat what the code already says, also not for types, schemas, props and test helpers.
 - Never change an applied migration, add a new one.
 - Code, comments, test names, logs, documents and other service files are in English. The exceptions are interface text, the README heading below and quotes from the assignment.
 - Interface text, including error messages shown to the user, is in Ukrainian. An error says what happened and what to do next.

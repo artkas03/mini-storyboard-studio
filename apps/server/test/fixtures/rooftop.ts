@@ -1,4 +1,3 @@
-/** The scene from the assignment, verbatim. */
 export const ROOFTOP_SCENE = `INT. ROOFTOP RESTAURANT — EVENING
 
 MAYA (28, red silk dress) waits at a corner table, city lights behind her.
@@ -53,7 +52,6 @@ const claireSays = (text: string): AnswerShot => ({
   outfits: [maya, claire],
 });
 
-/** A correct breakdown, written by hand. Returns a fresh copy that a test may break. */
 export function validShots(): AnswerShot[] {
   return structuredClone([
     {

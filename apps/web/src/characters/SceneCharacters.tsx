@@ -8,7 +8,6 @@ import { AllCharacters } from "./AllCharacters.tsx";
 import { CharacterDialog, type CharacterTarget } from "./CharacterDialog.tsx";
 
 const MAX_SHOWN = 3;
-/** A name up to this length is never cut. */
 const SHORT_NAME = 8;
 
 export interface NamedId {
@@ -25,7 +24,6 @@ interface SceneCharactersProps {
   characters: readonly Character[];
 }
 
-/** One line: the characters of the scene, then the others. Who does not fit is in the full list. */
 export function SceneCharacters({ idsInScene, characters }: SceneCharactersProps) {
   const [target, setTarget] = useState<CharacterTarget | null>(null);
   const isFromList = useRef(false);

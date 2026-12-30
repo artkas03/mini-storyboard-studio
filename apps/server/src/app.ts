@@ -24,7 +24,6 @@ export interface AppDeps {
   db: Db;
   llm: LlmClient;
   llmConfigured: boolean;
-  /** Without it no model can be added, as without a key. */
   checkModel?: CheckModel;
   imageGenerator?: ImageGenerator;
   images: ImageStore;

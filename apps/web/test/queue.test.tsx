@@ -28,7 +28,6 @@ const item = (id: string, status: QueueItem["status"] = "queued"): QueueItem => 
   startedAt: status === "generating" ? "2026-12-29T10:00:00.000Z" : null,
 });
 
-/** The first take is running, the others wait. */
 const queue = (ids: string): Queue => ({
   items: [...ids].map((id, index) => item(id, index === 0 ? "generating" : "queued")),
 });
