@@ -1,0 +1,101 @@
+[
+  {
+    "name": "assignment",
+    "characters": null,
+    "text": "INT. ROOFTOP RESTAURANT — EVENING\n\nMAYA (28, red silk dress) waits at a corner table, city lights behind her.\nShe checks her phone. No messages.\n\nCLAIRE (30, grey suit) arrives, out of breath, and sits without asking.\n\nCLAIRE: You weren't supposed to find out like this. I wanted to tell you\nmyself, before the board meeting, before anyone from the family could twist\nit into something it isn't, because I know how it looks and I know what\nyou think of me right now.\n\nMAYA: Then tell me. Now.\n\nA WAITER sets down two glasses of wine. Neither of them touches it.\n\nClaire slides a folded document across the table. Maya reads it. Her hand\nshakes.\n\nLATER. The restaurant is empty, it is dark outside. Maya, now wrapped in\nClaire's grey jacket, stands at the railing. Claire joins her.\n\nCLAIRE: I'm not leaving you alone with this.\n\nMaya doesn't answer. She takes Claire's hand.\n",
+    "shots": [
+      {"duration":4,"characters":["Maya"],"action":"Maya sits alone at a corner table with city lights glowing behind her, checking her phone to find no messages.","line":null,"location":"Rooftop Restaurant","timeOfDay":"Evening","outfits":[{"character":"Maya","outfit":"red silk slip dress"}],"source":[1,2,3]},
+      {"duration":3,"characters":["Maya","Claire"],"action":"Claire arrives out of breath and sits down at the table opposite Maya without asking.","line":null,"location":"Rooftop Restaurant","timeOfDay":"Evening","outfits":[{"character":"Maya","outfit":"red silk slip dress"},{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[4]},
+      {"duration":4,"characters":["Claire"],"action":"Claire speaks quickly, her face filled with concern.","line":{"speaker":"Claire","text":"You weren't supposed to find out like this."},"location":"Rooftop Restaurant","timeOfDay":"Evening","outfits":[{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[5]},
+      {"duration":4,"characters":["Maya"],"action":"Maya listens silently, her expression cold and guarded.","line":{"speaker":"Claire","text":"I wanted to tell you myself, before the board meeting,"},"location":"Rooftop Restaurant","timeOfDay":"Evening","outfits":[{"character":"Maya","outfit":"red silk slip dress"}],"source":[5]},
+      {"duration":6,"characters":["Claire"],"action":"Claire leans forward, gesturing with her hands as she explains.","line":{"speaker":"Claire","text":"before anyone from the family could twist it into something it isn't,"},"location":"Rooftop Restaurant","timeOfDay":"Evening","outfits":[{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[5]},
+      {"duration":3,"characters":["Claire"],"action":"Claire lowers her head slightly, holding back her emotions.","line":{"speaker":"Claire","text":"because I know how it looks"},"location":"Rooftop Restaurant","timeOfDay":"Evening","outfits":[{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[5]},
+      {"duration":4,"characters":["Maya","Claire"],"action":"Claire looks directly into Maya's eyes across the table.","line":{"speaker":"Claire","text":"and I know what you think of me right now."},"location":"Rooftop Restaurant","timeOfDay":"Evening","outfits":[{"character":"Maya","outfit":"red silk slip dress"},{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[5]},
+      {"duration":2,"characters":["Maya"],"action":"Maya looks at Claire with sharp intensity.","line":{"speaker":"Maya","text":"Then tell me. Now."},"location":"Rooftop Restaurant","timeOfDay":"Evening","outfits":[{"character":"Maya","outfit":"red silk slip dress"}],"source":[6]},
+      {"duration":4,"characters":["Maya","Claire"],"action":"A waiter places two wine glasses on the table, but neither Maya nor Claire reaches for them.","line":null,"location":"Rooftop Restaurant","timeOfDay":"Evening","outfits":[{"character":"Maya","outfit":"red silk slip dress"},{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[7]},
+      {"duration":5,"characters":["Maya","Claire"],"action":"Claire slides a folded document across the table. Maya picks it up and opens it, her hand trembling as she reads.","line":null,"location":"Rooftop Restaurant","timeOfDay":"Evening","outfits":[{"character":"Maya","outfit":"red silk slip dress"},{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[8]},
+      {"duration":4,"characters":["Maya","Claire"],"action":"In the now-empty restaurant under the dark night sky, Maya stands at the rooftop railing wrapped in Claire's jacket, and Claire walks up to stand beside her.","line":null,"location":"Rooftop Restaurant","timeOfDay":"Night","outfits":[{"character":"Maya","outfit":"red silk slip dress, grey suit jacket"},{"character":"Claire","outfit":"white shirt, grey suit pants"}],"source":[9,10]},
+      {"duration":4,"characters":["Maya","Claire"],"action":"Claire gazes out at the city lights alongside Maya.","line":{"speaker":"Claire","text":"I'm not leaving you alone with this."},"location":"Rooftop Restaurant","timeOfDay":"Night","outfits":[{"character":"Maya","outfit":"red silk slip dress, grey suit jacket"},{"character":"Claire","outfit":"white shirt, grey suit pants"}],"source":[11]},
+      {"duration":4,"characters":["Maya","Claire"],"action":"Maya stays silent, gently taking Claire's hand in hers.","line":null,"location":"Rooftop Restaurant","timeOfDay":"Night","outfits":[{"character":"Maya","outfit":"red silk slip dress, grey suit jacket"},{"character":"Claire","outfit":"white shirt, grey suit pants"}],"source":[12]}
+    ]
+  },
+  {
+    "name": "waiter",
+    "characters": null,
+    "text": "INT. ROOFTOP RESTAURANT — EVENING\n\nMaya and Claire sit at a corner table.\n\nWAITER: Your wine, ladies. The kitchen closes in ten minutes.\n\nMAYA: Thank you.\n\nCLAIRE\nWe won't be eating.\n\nWAITER\n(politely)\nAs you wish.\n\nA GUEST at the next table turns around.\n\nGUEST: Could you keep it down, please?\n\nMaya lowers her eyes.\n\nCLAIRE: Mind your own dinner.\n",
+    "shots": [
+      {"duration":4,"characters":["Maya","Claire"],"action":"Maya and Claire sit at a corner table as a waiter serves wine and says, \"Your wine, ladies. The kitchen closes in ten minutes.\"","line":null,"location":"Rooftop restaurant","timeOfDay":"Evening","outfits":[{"character":"Maya","outfit":"red silk slip dress"},{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[1,2,3]},
+      {"duration":3,"characters":["Maya"],"action":"Maya nods politely at the waiter.","line":{"speaker":"Maya","text":"Thank you."},"location":"Rooftop restaurant","timeOfDay":"Evening","outfits":[{"character":"Maya","outfit":"red silk slip dress"}],"source":[4]},
+      {"duration":3,"characters":["Claire"],"action":"Claire looks directly at the waiter with a firm expression.","line":{"speaker":"Claire","text":"We won't be eating."},"location":"Rooftop restaurant","timeOfDay":"Evening","outfits":[{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[5,6]},
+      {"duration":3,"characters":["Maya","Claire"],"action":"The waiter bows politely and says, \"As you wish.\"","line":null,"location":"Rooftop restaurant","timeOfDay":"Evening","outfits":[{"character":"Maya","outfit":"red silk slip dress"},{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[7,8,9]},
+      {"duration":3.5,"characters":["Maya","Claire"],"action":"A guest at the next table turns around to face them and says, \"Could you keep it down, please?\"","line":null,"location":"Rooftop restaurant","timeOfDay":"Evening","outfits":[{"character":"Maya","outfit":"red silk slip dress"},{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[10,11]},
+      {"duration":3,"characters":["Maya"],"action":"Maya lowers her eyes self-consciously.","line":null,"location":"Rooftop restaurant","timeOfDay":"Evening","outfits":[{"character":"Maya","outfit":"red silk slip dress"}],"source":[12]},
+      {"duration":3,"characters":["Claire"],"action":"Claire glares sharply back at the guest.","line":{"speaker":"Claire","text":"Mind your own dinner."},"location":"Rooftop restaurant","timeOfDay":"Evening","outfits":[{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[13]}
+    ]
+  },
+  {
+    "name": "nobody",
+    "characters": null,
+    "text": "INT. TRAIN STATION — NIGHT\n\nAn old man sleeps on a bench. A CLEANER sweeps around him.\n\nCLEANER: Last train left an hour ago.\n\nOLD MAN: Then I'll take the first one.\n\nThe cleaner puts a blanket over his knees.\n\nCLEANER\nIt leaves at five. I'll wake you.\n",
+    "shots": [
+      {"duration":3,"characters":[],"action":"An old man slumps asleep on a bench in a quiet train station while a cleaner sweeps the floor near him.","line":null,"location":"Train Station","timeOfDay":"Night","outfits":[],"source":[1,2]},
+      {"duration":3,"characters":[],"action":"The cleaner pauses from sweeping, looks at the old man, and says, \"Last train left an hour ago.\"","line":null,"location":"Train Station","timeOfDay":"Night","outfits":[],"source":[3]},
+      {"duration":3,"characters":[],"action":"The old man shifts on the bench, eyes still drowsy, and says, \"Then I'll take the first one.\"","line":null,"location":"Train Station","timeOfDay":"Night","outfits":[],"source":[4]},
+      {"duration":3,"characters":[],"action":"The cleaner steps closer and gently drapes a warm blanket over the old man's knees.","line":null,"location":"Train Station","timeOfDay":"Night","outfits":[],"source":[5]},
+      {"duration":3.5,"characters":[],"action":"The cleaner nods kindly down at the old man and says, \"It leaves at five. I'll wake you.\"","line":null,"location":"Train Station","timeOfDay":"Night","outfits":[],"source":[6,7]}
+    ]
+  },
+  {
+    "name": "long",
+    "characters": null,
+    "text": "INT. HOSPITAL CORRIDOR — NIGHT\n\nCLAIRE\nI called you eleven times that night, and every time I hung up before it rang.\n\nI told myself you were asleep. I told myself it could wait until morning.\n\nIt couldn't wait. By morning there was nobody left to say goodbye to.\n\nThe lift doors open. Nobody comes out.\n\nMAYA: You should have let it ring.\n\nSilence.\n\nCLAIRE: I know.\n",
+    "shots": [
+      {"duration":4,"characters":["Claire","Maya"],"action":"Claire stands near Maya in the quiet hospital corridor, her expression pained.","line":{"speaker":"Claire","text":"I called you eleven times that night,"},"location":"INT. HOSPITAL CORRIDOR","timeOfDay":"NIGHT","outfits":[{"character":"Claire","outfit":"grey suit, white shirt"},{"character":"Maya","outfit":"red silk slip dress"}],"source":[1,2,3]},
+      {"duration":4,"characters":["Claire"],"action":"Claire looks down at her hands, shaking her head slightly.","line":{"speaker":"Claire","text":"and every time I hung up before it rang."},"location":"INT. HOSPITAL CORRIDOR","timeOfDay":"NIGHT","outfits":[{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[3]},
+      {"duration":6,"characters":["Claire","Maya"],"action":"Claire looks back up at Maya, her voice tight with suppressed grief.","line":{"speaker":"Claire","text":"I told myself you were asleep. I told myself it could wait until morning."},"location":"INT. HOSPITAL CORRIDOR","timeOfDay":"NIGHT","outfits":[{"character":"Claire","outfit":"grey suit, white shirt"},{"character":"Maya","outfit":"red silk slip dress"}],"source":[4]},
+      {"duration":6,"characters":["Claire"],"action":"Close-up of Claire as tears pool in her eyes.","line":{"speaker":"Claire","text":"It couldn't wait. By morning there was nobody left to say goodbye to."},"location":"INT. HOSPITAL CORRIDOR","timeOfDay":"NIGHT","outfits":[{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[5]},
+      {"duration":3,"characters":["Claire","Maya"],"action":"Down the corridor, the elevator doors slide open with a chime, revealing an empty elevator car.","line":null,"location":"INT. HOSPITAL CORRIDOR","timeOfDay":"NIGHT","outfits":[{"character":"Claire","outfit":"grey suit, white shirt"},{"character":"Maya","outfit":"red silk slip dress"}],"source":[6]},
+      {"duration":3,"characters":["Maya"],"action":"Maya turns to Claire, her dark eyes filled with quiet sadness.","line":{"speaker":"Maya","text":"You should have let it ring."},"location":"INT. HOSPITAL CORRIDOR","timeOfDay":"NIGHT","outfits":[{"character":"Maya","outfit":"red silk slip dress"}],"source":[7]},
+      {"duration":3,"characters":["Claire"],"action":"Claire nods slowly, swallowing hard in the quiet hallway.","line":{"speaker":"Claire","text":"I know."},"location":"INT. HOSPITAL CORRIDOR","timeOfDay":"NIGHT","outfits":[{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[8,9]}
+    ]
+  },
+  {
+    "name": "shout",
+    "characters": null,
+    "text": "ROOFTOP BAR\nMaya blocks the door.\n\nMAYA: I asked you to stay.\nNOW\nI am telling you to leave.\n\nLATER\nRain falls on the empty tables.\n\nCLAIRE: One last drink.\nBARMAN\nWe are closed.\n\nCUT TO:\n\nClaire alone in the street.\n",
+    "shots": [
+      {"duration":3,"characters":["Maya","Claire"],"action":"Maya stands firmly in front of the glass door, blocking Claire's exit from the rooftop bar.","line":{"speaker":"Maya","text":"I asked you to stay."},"location":"Rooftop Bar","timeOfDay":"Night","outfits":[{"character":"Maya","outfit":"red silk slip dress"},{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[1,2,3]},
+      {"duration":3,"characters":["Maya","Claire"],"action":"Maya holds Claire's gaze with an intense, unyielding expression.","line":{"speaker":"Maya","text":"I am telling you to leave."},"location":"Rooftop Bar","timeOfDay":"Night","outfits":[{"character":"Maya","outfit":"red silk slip dress"},{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[4,5]},
+      {"duration":3,"characters":["Claire"],"action":"Rain pours onto the deserted tables of the rooftop patio as Claire sits alone at the counter.","line":{"speaker":"Claire","text":"One last drink."},"location":"Rooftop Bar","timeOfDay":"Night","outfits":[{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[6,7,8]},
+      {"duration":3,"characters":["Claire"],"action":"Behind the counter, the barman wipes down a glass and says, \"We are closed.\"","line":null,"location":"Rooftop Bar","timeOfDay":"Night","outfits":[{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[9,10]},
+      {"duration":4,"characters":["Claire"],"action":"Claire stands alone on the rain-slicked city street, looking up at the glowing rooftop sign.","line":null,"location":"Street","timeOfDay":"Night","outfits":[{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[11,12]}
+    ]
+  },
+  {
+    "name": "ukrainian",
+    "characters": [{"id":"marta","name":"Мар'яна","look":"30, dark bob","outfit":"green coat"},{"id":"oleh","name":"Олег","look":"35, beard","outfit":"grey sweater"}],
+    "text": "ІНТ. КАВ'ЯРНЯ — РАНОК\n\nМар'яна сидить біля вікна. За склом іде дощ.\n\nОЛЕГ заходить і струшує парасольку.\n\nОЛЕГ: Вибач, що запізнився. Міст перекрили, і довелося йти пішки.\n\nМАР’ЯНА: Ти міг подзвонити.\n\nОФІЦІАНТКА: Вам як завжди?\n\nОлег\nДві кави, будь ласка.\n\nПІЗНІШЕ. Чашки порожні. Мар'яна кладе на стіл ключі.\n\nМАР’ЯНА: Я сьогодні з'їжджаю.\n",
+    "shots": [
+      {"duration":3,"characters":["Мар'яна"],"action":"Maryana sits alone by the coffee shop window, watching rain trickle down the glass outside.","line":null,"location":"Coffee shop","timeOfDay":"Morning","outfits":[{"character":"Мар'яна","outfit":"green coat"}],"source":[1,2]},
+      {"duration":3,"characters":["Олег"],"action":"Oleg walks through the entrance into the coffee shop and vigorously shakes off his wet umbrella.","line":null,"location":"Coffee shop","timeOfDay":"Morning","outfits":[{"character":"Олег","outfit":"grey sweater"}],"source":[3]},
+      {"duration":5,"characters":["Олег"],"action":"Oleg approaches the table, looking apologetic as he explains his delay.","line":{"speaker":"Олег","text":"Вибач, що запізнився. Міст перекрили, і довелося йти пішки."},"location":"Coffee shop","timeOfDay":"Morning","outfits":[{"character":"Олег","outfit":"grey sweater"}],"source":[4]},
+      {"duration":3,"characters":["Мар'яна"],"action":"Maryana looks up at him with a cool expression.","line":{"speaker":"Мар'яна","text":"Ти міг подзвонити."},"location":"Coffee shop","timeOfDay":"Morning","outfits":[{"character":"Мар'яна","outfit":"green coat"}],"source":[5]},
+      {"duration":3,"characters":["Мар'яна","Олег"],"action":"A waitress approaches their table and asks, \"Вам як завжди?\"","line":null,"location":"Coffee shop","timeOfDay":"Morning","outfits":[{"character":"Мар'яна","outfit":"green coat"},{"character":"Олег","outfit":"grey sweater"}],"source":[6]},
+      {"duration":3,"characters":["Олег"],"action":"Oleg nods to the waitress and gives their order.","line":{"speaker":"Олег","text":"Дві кави, будь ласка."},"location":"Coffee shop","timeOfDay":"Morning","outfits":[{"character":"Олег","outfit":"grey sweater"}],"source":[7,8]},
+      {"duration":3,"characters":["Мар'яна"],"action":"Later, next to two empty coffee cups, Maryana sets a set of keys firmly on the table.","line":null,"location":"Coffee shop","timeOfDay":"Morning","outfits":[{"character":"Мар'яна","outfit":"green coat"}],"source":[9]},
+      {"duration":3,"characters":["Мар'яна"],"action":"Maryana stares directly at Oleg with a serious tone.","line":{"speaker":"Мар'яна","text":"Я сьогодні з'їжджаю."},"location":"Coffee shop","timeOfDay":"Morning","outfits":[{"character":"Мар'яна","outfit":"green coat"}],"source":[10]}
+    ]
+  },
+  {
+    "name": "prose",
+    "characters": null,
+    "text": "Rooftop, evening. Maya waits alone.\n\nCLAIRE — You weren't supposed to find out like this.\n\nMaya doesn't look up. \"Then tell me,\" she says. \"Now.\"\n\nClaire: I sold the house.\n\nA waiter leans in and asks, \"Another bottle?\" Neither of them answers.\n",
+    "shots": [
+      {"duration":4,"characters":["Maya"],"action":"Maya stands alone on the evening rooftop, looking out at the city lights.","line":null,"location":"Rooftop","timeOfDay":"evening","outfits":[{"character":"Maya","outfit":"red silk slip dress"}],"source":[1]},
+      {"duration":4,"characters":["Claire","Maya"],"action":"Claire approaches Maya from behind on the rooftop terrace.","line":{"speaker":"Claire","text":"You weren't supposed to find out like this."},"location":"Rooftop","timeOfDay":"evening","outfits":[{"character":"Claire","outfit":"grey suit, white shirt"},{"character":"Maya","outfit":"red silk slip dress"}],"source":[2]},
+      {"duration":3,"characters":["Maya"],"action":"Maya keeps her gaze fixed downward, refusing to look up.","line":{"speaker":"Maya","text":"Then tell me. Now."},"location":"Rooftop","timeOfDay":"evening","outfits":[{"character":"Maya","outfit":"red silk slip dress"}],"source":[3]},
+      {"duration":3,"characters":["Claire"],"action":"Claire stands firm, looking down at Maya with a tense expression.","line":{"speaker":"Claire","text":"I sold the house."},"location":"Rooftop","timeOfDay":"evening","outfits":[{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[4]},
+      {"duration":4,"characters":["Maya","Claire"],"action":"A waiter leans in and asks, \"Another bottle?\" Neither of them answers.","line":null,"location":"Rooftop","timeOfDay":"evening","outfits":[{"character":"Maya","outfit":"red silk slip dress"},{"character":"Claire","outfit":"grey suit, white shirt"}],"source":[5]}
+    ]
+  }
+]
