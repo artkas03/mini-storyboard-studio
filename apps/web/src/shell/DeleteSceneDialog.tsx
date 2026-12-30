@@ -60,6 +60,7 @@ function Content({ scene, onClose, onArchive, onDelete, getNextFocus }: ContentP
       )}
       <Button
         aria-busy={isBusy}
+        // Not `disabled`: it would lose the focus.
         aria-disabled={isBusy}
         className="relative aria-disabled:cursor-progress max-[560px]:px-3"
         onClick={() => {

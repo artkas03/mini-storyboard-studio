@@ -31,6 +31,7 @@ export function FormFooter(props: FormFooterProps) {
       </Button>
       <Button
         aria-busy={isBusy}
+        // Not `disabled`: it would lose the focus.
         aria-disabled={isBusy}
         className="aria-disabled:cursor-progress aria-disabled:opacity-50"
         disabled={isBlocked}

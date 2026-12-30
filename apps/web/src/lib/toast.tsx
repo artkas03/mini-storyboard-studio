@@ -69,6 +69,7 @@ export function Toaster() {
   return (
     <div className="pointer-events-none fixed inset-x-4 bottom-5 z-30 flex flex-col items-center gap-2">
       {cards(true)}
+      {/* Always mounted: a region that appears together with its text is often not read. */}
       <div aria-atomic={false} className="flex flex-col items-center gap-2" role="status">
         {cards(false)}
       </div>
