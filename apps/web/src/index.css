@@ -1,0 +1,608 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+/* shadcn/ui neutral, dark only. */
+:root {
+  color-scheme: dark;
+
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #171717;
+  --card-foreground: #fafafa;
+  --popover: #171717;
+  --popover-foreground: #fafafa;
+  --primary: #e5e5e5;
+  --primary-foreground: #171717;
+  --secondary: #262626;
+  --secondary-foreground: #fafafa;
+  --muted: #262626;
+  --muted-foreground: #a1a1a1;
+  --accent: #262626;
+  --accent-foreground: #fafafa;
+  --destructive: #f87171;
+  --destructive-soft: #450a0a;
+  --destructive-text: #fecaca;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.16);
+  --ring: #a1a1a1;
+
+  /* State colours: amber only for "needs you". */
+  --turn: #fbbf24;
+  --busy: #60a5fa;
+  --busy-soft: #172554;
+  --busy-text: #bfdbfe;
+  --approved: #34d399;
+  --approved-soft: #022c22;
+  --approved-text: #a7f3d0;
+  --wire: #525252;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-destructive-text: var(--destructive-text);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-turn: var(--turn);
+  --color-busy: var(--busy);
+  --color-busy-soft: var(--busy-soft);
+  --color-busy-text: var(--busy-text);
+  --color-approved: var(--approved);
+  --color-approved-soft: var(--approved-soft);
+  --color-approved-text: var(--approved-text);
+  --color-wire: var(--wire);
+
+  --ease-out: var(--ease);
+  --default-transition-duration: 160ms;
+  --default-transition-timing-function: var(--ease);
+
+  --breakpoint-tablet: 901px;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    scrollbar-width: thin;
+    scrollbar-color: #4a4a50 transparent;
+  }
+
+  body {
+    background-color: var(--background);
+    background-image: radial-gradient(circle, rgb(255 255 255 / 0.07) 1px, transparent 1.5px);
+    background-size: 24px 24px;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Focused by code, only to move the reading position. */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--input);
+    border-radius: 8px;
+    background: rgb(255 255 255 / 0.045);
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 1.4;
+    resize: none;
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--destructive);
+  }
+  .field:disabled {
+    opacity: 0.5;
+  }
+  .field option {
+    background: var(--card);
+  }
+
+  .node {
+    position: relative;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    transition: border-color 200ms var(--ease);
+  }
+  .node-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 4px 0 16px;
+    border-bottom: 1px solid var(--border);
+    border-radius: 11px 11px 0 0;
+    background: rgb(255 255 255 / 0.03);
+  }
+
+  .socket {
+    position: absolute;
+    z-index: 1;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid var(--wire);
+    border-radius: 50%;
+    background: var(--background);
+  }
+  .socket-in {
+    top: 68px;
+    left: -5px;
+  }
+  .socket-out {
+    top: 44px;
+    right: -5px;
+  }
+  .wire {
+    position: absolute;
+    top: 0;
+    width: 12px;
+    height: 96px;
+    fill: none;
+    stroke: var(--wire);
+    stroke-width: 1.5;
+    pointer-events: none;
+  }
+  .wire-in {
+    left: -13px;
+  }
+  .wire-out {
+    right: -13px;
+  }
+
+  .board {
+    container-type: inline-size;
+  }
+  /* Both buttons of a shot fit side by side from 405px; two such columns need 834px. */
+  .board-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 405px), 1fr));
+    gap: 24px;
+  }
+  .board-grid > .node {
+    /* --bar is the measured height of the sticky bar. */
+    scroll-margin-top: calc(var(--bar, 130px) + 24px);
+  }
+
+  .node-body {
+    display: flex;
+    height: 304px;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 0 0 11px 11px;
+  }
+  .shot-body {
+    display: grid;
+    height: 304px;
+    grid-template: "picture text" minmax(0, 1fr) "picture actions" auto / 173px minmax(0, 1fr);
+    overflow: hidden;
+    border-radius: 0 0 11px 11px;
+  }
+  .shot-picture {
+    position: relative;
+    grid-area: picture;
+    overflow: hidden;
+    background: var(--background);
+  }
+  .picture-button {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    opacity: 0;
+    transition:
+      opacity 140ms var(--ease),
+      background-color 140ms var(--ease);
+  }
+  :hover > .picture-button,
+  .picture-button:focus-visible {
+    opacity: 1;
+  }
+  .shot-text {
+    display: flex;
+    min-width: 0;
+    grid-area: text;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+    padding: 8px 12px 0;
+  }
+  .shot-actions {
+    display: flex;
+    min-width: 0;
+    grid-area: actions;
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px 12px 12px;
+  }
+
+  @container (max-width: 833px) {
+    .socket,
+    .wire {
+      display: none;
+    }
+    .board-grid > .node:not(:first-child)::before {
+      position: absolute;
+      top: -25px;
+      left: 23px;
+      width: 2px;
+      height: 24px;
+      background: var(--wire);
+      content: "";
+    }
+  }
+
+  @container (max-width: 560px) {
+    .shot-body {
+      grid-template: "picture text" 224px "actions actions" 1fr / 126px minmax(0, 1fr);
+    }
+    .shot-actions {
+      padding-top: 12px;
+    }
+    .shot-body {
+      height: 344px;
+    }
+  }
+
+  .ruler {
+    position: relative;
+    height: 26px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--input);
+  }
+  .ruler-tick {
+    position: absolute;
+    bottom: 0;
+    width: 1px;
+    height: 4px;
+    margin-left: -0.5px;
+    background: rgb(255 255 255 / 0.22);
+  }
+  .ruler-tick-long {
+    height: 9px;
+    background: var(--muted-foreground);
+  }
+  .ruler-label {
+    position: absolute;
+    bottom: 9px;
+    left: 50%;
+    color: var(--muted-foreground);
+    font: 12px / 16px var(--font-mono);
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+  .ruler-tick:first-child .ruler-label {
+    left: 0.5px;
+    transform: none;
+  }
+
+  .strip {
+    position: relative;
+    height: 28px;
+  }
+  /* The gap between segments is inside the cells, or it would shift them from the ruler. */
+  .strip-cell {
+    position: absolute;
+    padding: 0 2px;
+  }
+  .strip-time {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    display: grid;
+    width: calc(100% - 4px);
+    min-width: max-content;
+    height: 30px;
+    padding: 0 4px;
+    place-items: center;
+    border-radius: 4px 4px 0 0;
+    background: var(--accent);
+    font: 12px / 16px var(--font-mono);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%);
+    transition: opacity 150ms var(--ease);
+  }
+  .strip-segment:is(:hover, :has(:focus-visible)) + .strip-time {
+    z-index: 1;
+    opacity: 1;
+  }
+
+  .strip-segment {
+    position: relative;
+    display: flex;
+    container-type: inline-size;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 1px solid var(--input);
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    transition:
+      background-color 200ms var(--ease),
+      border-color 200ms var(--ease),
+      color 200ms var(--ease);
+  }
+  .strip-segment svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .strip-number {
+    position: relative;
+    pointer-events: none;
+  }
+
+  /* Both show the icon's place: the status, or the button on hover and focus. */
+  .strip-icon {
+    position: relative;
+    pointer-events: none;
+  }
+  .strip-icon > svg {
+    transition: opacity 140ms var(--ease);
+  }
+  .strip-again {
+    position: absolute;
+    inset: -4px;
+    display: grid;
+    place-items: center;
+    border-radius: 5px;
+    opacity: 0;
+    pointer-events: auto;
+    transition:
+      opacity 140ms var(--ease),
+      background-color 140ms var(--ease);
+  }
+  .strip-again:hover {
+    background: rgb(127 127 127 / 0.35);
+  }
+  .strip-segment:is(:hover, :focus-within) .strip-again {
+    opacity: 1;
+  }
+  .strip-segment:is(:hover, :focus-within) .strip-icon:has(.strip-again) > svg {
+    opacity: 0;
+  }
+  /* No room for both the number and the button. */
+  @container (max-width: 42px) {
+    .strip-again {
+      display: none;
+    }
+    .strip-segment:is(:hover, :focus-within) .strip-icon > svg {
+      opacity: 1 !important;
+    }
+  }
+  /* The colour and the name still tell the status. */
+  @container (max-width: 34px) {
+    .strip-icon {
+      display: none;
+    }
+  }
+  @container (max-width: 14px) {
+    .strip-number {
+      display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    /* Too narrow for a scale: equal segments. */
+    .ruler,
+    .strip-time {
+      display: none;
+    }
+    .strip {
+      display: flex;
+      overflow-x: auto;
+    }
+    .strip-cell {
+      position: static;
+      flex: 1 0 22px;
+      padding: 0 1px;
+    }
+    .strip-segment svg {
+      display: none;
+    }
+    .field {
+      font-size: 16px;
+    }
+  }
+
+  .tone-queued {
+    border-style: dashed;
+  }
+  .tone-generating {
+    border-color: #1d4ed8;
+    background: var(--busy-soft);
+    color: var(--busy-text);
+  }
+  .tone-ready {
+    border-color: var(--turn);
+    background: var(--turn);
+    color: #171717;
+  }
+  .tone-error,
+  .tone-fix {
+    border-color: #991b1b;
+    background: var(--destructive-soft);
+    color: var(--destructive-text);
+  }
+  .tone-approved {
+    border-color: #065f46;
+    background: var(--approved-soft);
+    color: var(--approved-text);
+  }
+
+  .queue-row {
+    display: flex;
+    width: 100%;
+    min-height: 36px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px;
+    border-radius: 6px;
+    text-align: left;
+    transition: background-color 160ms var(--ease);
+  }
+  .queue-row:hover {
+    background: var(--accent);
+  }
+  /* 36px and the 4px gap of the group make ROW_PITCH_PX. */
+  .queue-item {
+    display: flex;
+    height: 36px;
+    align-items: center;
+    border-radius: 6px;
+  }
+  .queue-item .queue-row {
+    min-width: 0;
+    padding-left: 4px;
+  }
+  .queue-item[data-dragging] {
+    background: var(--accent);
+    box-shadow: 0 0 0 1px var(--border), 0 8px 24px rgb(0 0 0 / 0.4);
+  }
+  .queue-handle {
+    display: grid;
+    width: 28px;
+    height: 36px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 6px;
+    color: var(--muted-foreground);
+    cursor: grab;
+    touch-action: none;
+    transition: color 160ms var(--ease);
+  }
+  .queue-handle:hover {
+    color: var(--foreground);
+  }
+  .queue-group + .queue-group {
+    margin-top: 8px;
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+  }
+}
+
+/* Motion: opacity and transform only. */
+@layer components {
+  .fade-in {
+    animation: fade-in 200ms var(--ease) both;
+  }
+  .fade-out {
+    animation: fade-in 140ms var(--ease) reverse both;
+  }
+  .menu[data-state="open"] {
+    animation: fade-in 160ms var(--ease) both;
+  }
+  /* A cached picture is ready before this one appears. */
+  .fade-in-late {
+    animation: fade-in 200ms var(--ease) 200ms both;
+  }
+  .rise-in {
+    animation: rise-in 220ms var(--ease) both;
+  }
+  .check-in {
+    animation: check-in 180ms var(--ease) both;
+  }
+  .overlay[data-state="open"] {
+    animation: fade-in 160ms var(--ease) both;
+  }
+  .overlay[data-state="closed"] {
+    animation: fade-in 140ms var(--ease) reverse both;
+  }
+  .dialog[data-state="open"] {
+    animation: rise-in 200ms var(--ease) both;
+  }
+  .dialog[data-state="closed"] {
+    animation: rise-in 140ms var(--ease) reverse both;
+  }
+  .drawer[data-state="open"] {
+    animation: slide-in 200ms var(--ease) both;
+  }
+  .drawer[data-state="closed"] {
+    animation: slide-in 140ms var(--ease) reverse both;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes check-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    /* Not zero: dialogs wait for the end of their closing animation. */
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .fade-in-late {
+    animation-delay: 200ms !important;
+  }
+}
